@@ -480,10 +480,20 @@
       "tintColor": "FF9500",
       "versions": [
         {
+          "version": "3.3.1",
+          "buildVersion": "3.3.1",
+          "date": "2026-11-26T15:05:45Z",
+          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`5c0d20a`）自动合成的全平台预览构建（更新时间：`2026-12-02T01:50:27Z`，测试提交：`a61a95c`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #375 feat(ios,playback): add experimental iPhone Duo adaptive layout and playback modes（@zxsos，`34c124e`）",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.1_ios.ipa",
+          "size": 5585183,
+          "sha256": "9f55d6235ada826736cf54b3e458a4aa02500e4ed4bb467e128cba48c738e32a",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.3.0",
           "buildVersion": "3.3.0",
           "date": "2026-11-30T22:01:11Z",
-          "localizedDescription": "正式版 · GitHub v3.3.0\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.3.0\n\n# HGhubX v3.3.0\n\n这次更新把手机播放手势、视频源管理和设置界面整理到一起，并修复横屏错切、桌面切集及安卓返回问题。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **手机播放手势（#358）**：双击画面左侧／右侧后退／前进 10 秒，双击中间暂停／播放。长按后左右滑动调节 1.5 至 3 倍速；滑入画面上方区域后松手即可锁定，松手前滑出则取消待锁定。顶部半透明倍速提示适配横竖屏，点按已锁定的倍速提示即可解锁。\n2. **播放控件闲置后先淡化、再隐藏（#353）**：在「设置 → 播放」可调整淡化透明度，全屏和非全屏均可使用。手机首页播放时，底栏与播放控件一起淡化和隐藏，轻点画面恢复；OLED 防烧屏仍保留静止待机时的暗屏保护。\n3. **视频源置顶、备注、分组和检测（#348）**：在「设置 → 视频源与连接 → 视频源」可置顶常用源、编辑备注或分组，也可以一键检测已安装的源并查看最近结果。\n4. **分类预览和横向视频卡片（#349、#356）**：预览数量和「更多」去向随视频源配置，保留既有分类布局与帖子入口。横向卡片补回播放量并区分连载与完结；帖子列表移除与图文无关的分栏和重复的小标题。\n5. **设置整理与反馈入口（#352、#359、#360）**：设置按用途重新分组，「启动时打开的页面」归入「通用」。统一设置弹窗、搜索栏和常用操作样式；首页「导入视频源」和「关于 HGhubX」可加入 TG 反馈群，导入页另提供项目 GitHub Issues 入口。\n\n## 修复\n1. **横屏或进出全屏时误切到其他视频（#270、#337、#350）**：手动切换全屏或旋转屏幕后继续播放当前视频，不跳到列表中的其他条目。\n2. **桌面切集与切换视频混淆（#361）**：开启「上下划切集」时，底栏按钮、右侧箭头、方向键和滚轮按实际选集顺序切换；选集尚未取得时留在当前视频，不跳到下一部。\n3. **安卓子页的系统返回误退到桌面（#361）**：系统重建应用窗口后，从设置等子页使用系统左缘滑动或三键返回，回到上一层而不是直接退到桌面。\n4. **自定义镜像输入错误与更新弹窗排版（#360）**：错误地址在输入框下方提示；更新弹窗按标题、段落和列表展示发布说明。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003000`。从标准版 `v3.2.1` 使用同签名的标准版包直接覆盖升级，原有视频源、收藏、观看记录和设置保留；不需要先卸载。\n- iOS 的 IPA 需自行重签后侧载；HarmonyOS 的 HAP 未签名，需自行签名后安装。Android TV 独立发布，TV APK 不在本次标准版安装包中。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp，以及问题反馈者 `enjue`、`fanwenwow-wow`、`leeikaros`、`SuperBlackWednesday`。\n\n## 验证\n- [整合预览标准版 CI #46508163493](https://github.com/zxsos/HGhubX/actions/runs/46508163493)：前端构建、Rust、浏览器冒烟及两组播放回归通过。\n- [桌面定向播放回归 #46507925809](https://github.com/zxsos/HGhubX/actions/runs/46507925809)：现有场景 1 项通过、0 项失败，覆盖开启切集时滚轮切集及关闭后底栏切换视频。\n- [整合预览打包 #46512004244](https://github.com/zxsos/HGhubX/actions/runs/46512004244)：Windows、macOS、Linux、Android、iOS 与 HarmonyOS 六个平台均构建通过。预览版 DEB 和三星手机 arm64 APK 已覆盖安装并校验。\n- [安卓修复预览打包 #46508145220](https://github.com/zxsos/HGhubX/actions/runs/46508145220)：Android 15 模拟器在冷启动及系统重建窗口后，真实左缘滑动和三键返回四组均通过。Android 12 用于复现旧版问题，未用于修正版复测。",
+          "localizedDescription": "正式版 · GitHub v3.3.0\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.3.0\n\n# HGhubX v3.3.0\n\n本次更新把手机播放手势、视频源管理和设置界面整理到一起，并修复横屏错切、桌面切集及安卓返回问题。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **手机播放手势（#358）**：双击画面左侧／右侧后退／前进 10 秒，双击中间暂停／播放。长按后左右滑动调节 1.5 至 3 倍速；滑入画面上方区域后松手即可锁定，松手前滑出则取消待锁定。顶部半透明倍速提示适配横竖屏，点按已锁定的倍速提示即可解锁。\n2. **播放控件闲置后先淡化、再隐藏（#353）**：在「设置 → 播放」可调整淡化透明度，全屏和非全屏均可使用。手机首页播放时，底栏与播放控件一起淡化和隐藏，轻点画面恢复；OLED 防烧屏仍保留静止待机时的暗屏保护。\n3. **视频源置顶、备注、分组和检测（#348）**：在「设置 → 视频源与连接 → 视频源」可置顶常用源、编辑备注或分组，也可以一键检测已安装的源并查看最近结果。\n4. **分类预览和横向视频卡片（#349、#356）**：预览数量和「更多」去向随视频源配置，保留既有分类布局与帖子入口。横向卡片补回播放量并区分连载与完结；帖子列表移除与图文无关的分栏和重复的小标题。\n5. **设置整理与反馈入口（#352、#359、#360）**：设置按用途重新分组，「启动时打开的页面」归入「通用」。统一设置弹窗、搜索栏和常用操作样式；首页「导入视频源」和「关于 HGhubX」可加入 TG 反馈群，导入页另提供项目 GitHub Issues 入口。\n\n## 修复\n1. **横屏或进出全屏时误切到其他视频（#270、#337、#350）**：手动切换全屏或旋转屏幕后继续播放当前视频，不跳到列表中的其他条目。\n2. **桌面切集与切换视频混淆（#361）**：开启「上下划切集」时，底栏按钮、右侧箭头、方向键和滚轮按实际选集顺序切换；选集尚未取得时留在当前视频，不跳到下一部。\n3. **安卓子页的系统返回误退到桌面（#361）**：系统重建应用窗口后，从设置等子页使用系统左缘滑动或三键返回，回到上一层而不是直接退到桌面。\n4. **自定义镜像输入错误与更新弹窗排版（#360）**：错误地址在输入框下方提示；更新弹窗按标题、段落和列表展示发布说明。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003000`。从标准版 `v3.2.1` 使用同签名的标准版包直接覆盖升级，原有视频源、收藏、观看记录和设置保留；不需要先卸载。\n- iOS 的 IPA 需自行重签后侧载；HarmonyOS 的 HAP 未签名，需自行签名后安装。Android TV 独立发布，TV APK 不在本次标准版安装包中。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp，以及问题反馈者 `enjue`、`fanwenwow-wow`、`leeikaros`、`SuperBlackWednesday`。\n\n## 验证\n- [整合预览标准版 CI #46508163493](https://github.com/zxsos/HGhubX/actions/runs/46508163493)：前端构建、Rust、浏览器冒烟及两组播放回归通过。\n- [桌面定向播放回归 #46507925809](https://github.com/zxsos/HGhubX/actions/runs/46507925809)：现有场景 1 项通过、0 项失败，覆盖开启切集时滚轮切集及关闭后底栏切换视频。\n- [整合预览打包 #46512004244](https://github.com/zxsos/HGhubX/actions/runs/46512004244)：Windows、macOS、Linux、Android、iOS 与 HarmonyOS 六个平台均构建通过。预览版 DEB 和三星手机 arm64 APK 已覆盖安装并校验。\n- [安卓修复预览打包 #46508145220](https://github.com/zxsos/HGhubX/actions/runs/46508145220)：Android 15 模拟器在冷启动及系统重建窗口后，真实左缘滑动和三键返回四组均通过。Android 12 用于复现旧版问题，未用于修正版复测。",
           "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.0/HGhubX_3.3.0_ios.ipa",
           "size": 5341310,
           "sha256": "599df37a0badb31ae0398d97dafe543e3270047deeed0b430146320b3cef343a",
@@ -557,6 +567,26 @@
       "iconURL": "https://raw.githubusercontent.com/liuliuya2333/LiLite/v1.0.18/Resources/Brand/icon.png",
       "tintColor": "3F8DF5",
       "versions": [
+        {
+          "version": "1.0.54",
+          "buildVersion": "79",
+          "date": "2026-12-01T17:46:10Z",
+          "localizedDescription": "正式版 · GitHub v1.0.54\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.54\n\n**播放**\n\n- 定时关闭：到点会执行选的动作（暂停、退出等），倒计时中途也能改；离开视频不再误触发，直播间同样有效（#18）。\n- 倍速设置后立即生效，暂停和缓冲中设置也算数（#19）。\n- 三连的圆圈在点赞、投币、收藏上一致。\n- 后台绘制、离开页面、画中画交接时的几处崩溃。\n- 弹幕开关图标重画，视频页、直播间、全屏面板用同一个。\n\n**弹层**\n\n- 更多、定时关闭、长按评论、直播设置等弹层重做，按钮和间距统一。\n- 评论详情的阴影改轻；评论的长按菜单打开时不再和下面的评论叠在一起，按住再滑不再闪细线。\n- 分享到 QQ、微信等改为视频链接。\n- 硬币和经验页恢复成之前的样子。\n\n**直播**\n\n- 折叠屏展开时侧栏铺满，不再有黑边和黑线；弹幕区顶部渐隐。\n\n**iOS 17、iOS 18**\n\n- 底栏下滑收起改成小圆钮的样式，弹键盘时不再跟着上移。\n- 导航栏的「⋯」统一成圆钮，按下时不再被切平；弹层右上角的按钮不再叠两层。\n- 宽屏下设置、离线缓存等页面的边距。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.54/LiLite-1.0.54-unsigned.ipa",
+          "size": 34765259,
+          "sha256": "289ce195f95ea6afe94cd9eddac44f13b43547a65698c46e94cb1f219a83d454",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.53",
+          "buildVersion": "78",
+          "date": "2026-12-01T13:14:13Z",
+          "localizedDescription": "正式版 · GitHub v1.0.53\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.53\n\n**播放**\n\n- 起播更快：画面和声音同时打开；画面出来之前不再弹控件，也不再闪上一个视频的画面和弹幕。\n- 详情页数据没到之前先显示灰块，到了一次换上；点开简介不再盖住下面的视频。\n- 长按倍速时，高帧率 4K 的画面不再落后于声音。\n- 新增音量均衡，按稿件自带的响度调整，默认关闭。\n- 视频页的点赞、不喜欢、投币、收藏、分享改成一排玻璃圆钮。\n- 竖屏视频：可以清屏，默认显示完整画面，不再放大裁切；「⋯」里可以选铺满（#17）。\n\n**列表与搜索**\n\n- 首页、分区、排行榜、收藏、历史、搜索结果、UP 主空间等统一成一套样式：封面上放时长、进度和角标，页签改成下划线。\n- 搜索结果按类型排版：番剧带评分和选集，用户带最近的视频，专栏标题两行。\n- 搜索结果里的特殊字符不再显示成代码。\n\n**离线缓存**\n\n- 全屏播放和在线使用同一套播放界面：更多、倍速、字幕、弹幕都有，旋转不再露白边。\n- 列表、缓存视频页、分组页重做，多选操作放到底栏，删除确认在按钮旁边。\n\n**直播**\n\n- 直播间和直播首页重做：页头、弹幕区、输入条、分区；竖屏直播铺满。\n\n**首页、动态与评论**\n\n- 推荐过滤可以按发布时间，首页卡片可以显示发布日期（默认关闭）；网页端推荐也能屏蔽竖屏视频。\n- 动态页顶部和两级标签重做，加了写动态按钮。\n- 评论可以按用户名正则屏蔽；评论设置、推荐过滤从返回键离开也会保存。\n\n**iOS 17、iOS 18**\n\n- 新增液态玻璃：底栏、导航栏按钮、搜索栏和播放器面板，样式参照 iOS 27。可以在「外观与布局」里关掉。\n- 列表边距、卡片、导航栏按钮和标题按 iOS 27 的位置重新对齐。\n- 首页返回时搜索框不再消失，底栏选中块不再停在上一个页签。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.53/LiLite-1.0.53-unsigned.ipa",
+          "size": 34670468,
+          "sha256": "485695c2f37ca9f10b4d9b03785f07245d37595631b89377dafbbd32299ca1ae",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.52",
           "buildVersion": "77",
@@ -635,26 +665,6 @@
           "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.45/LiLite-1.0.45-unsigned.ipa",
           "size": 29104183,
           "sha256": "cb56726266555f942cce6f259140fe5510bdd981b3d2b1de45c1cb38947fd239",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.44",
-          "buildVersion": "69",
-          "date": "2026-11-28T02:34:03Z",
-          "localizedDescription": "正式版 · GitHub v1.0.44\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.44\n\n- 首页视频卡片默认使用普通页面转场。新安装或从旧版升级后，「卡片一镜到底」默认关闭，包括之前选过「自定义」的用户。\n- 如需启用，到「设置 → 导航布局 → 页面动画与回弹 → 实验性功能」打开「卡片一镜到底」。可在设置中搜索「一镜到底」直接找到开关。\n\nGitHub 侧载版，构建 69，本地源码提交 `f16ee5c`。未签名 IPA 需自行签名安装。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.44/LiLite-1.0.44-unsigned.ipa",
-          "size": 29105791,
-          "sha256": "7a82a86ed65e92e32a278e8a90d2cf69c00a65ad2c963e49438596ed927b7815",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.43",
-          "buildVersion": "68",
-          "date": "2026-11-28T02:13:14Z",
-          "localizedDescription": "正式版 · GitHub v1.0.43\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.43\n\n- 修复从视频页点返回时，首页底栏先亮一下、消失、随后又出现的问题。手拖取消时底栏保持隐藏，确定回到首页后只淡入一次。\n- 优化首页视频卡片的一镜到底返回。手拖过程中，视频页和首页一起缩放时减少了重复布局，半途反向和松手后立即再拖都能接续当前画面。\n\nGitHub 侧载版，构建 68，本地源码提交 `be777e8`。未签名 IPA 需自行签名安装。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.43/LiLite-1.0.43-unsigned.ipa",
-          "size": 29102833,
-          "sha256": "e60a02dc5bfa399eca7f70c128b0a9962997cf7af15f1fe00b3c44e0234c6d64",
           "minOSVersion": "17.0"
         }
       ],
