@@ -480,13 +480,23 @@
       "tintColor": "FF9500",
       "versions": [
         {
+          "version": "3.3.2",
+          "buildVersion": "3.3.2",
+          "date": "2026-11-26T15:05:45Z",
+          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`e9e3ae5`）自动合成的全平台预览构建（更新时间：`2026-12-02T11:58:21Z`，测试提交：`104bfc7`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #381 chore(release): prepare 3.3.2（@zxsos，`16c870b`）",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.2_ios.ipa",
+          "size": 5673580,
+          "sha256": "c3cc92741895fc3dac72ffc4ea24c205f5adb20ecc2965ae490d3e72b09f92fd",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.3.1",
           "buildVersion": "3.3.1",
-          "date": "2026-11-26T15:05:45Z",
-          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`5c0d20a`）自动合成的全平台预览构建（更新时间：`2026-12-02T01:50:27Z`，测试提交：`a61a95c`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #375 feat(ios,playback): add experimental iPhone Duo adaptive layout and playback modes（@zxsos，`34c124e`）",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.1_ios.ipa",
-          "size": 5585183,
-          "sha256": "9f55d6235ada826736cf54b3e458a4aa02500e4ed4bb467e128cba48c738e32a",
+          "date": "2026-12-02T02:53:45Z",
+          "localizedDescription": "正式版 · GitHub v3.3.1\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.3.1\n\n# HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **自动检查与桌面／Android 应用内更新（#363、#367）**：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. **通用多图床备选封面回退（#369、#370）**：视频源可在列表、详情、排行、帖子与专题返回可选 `cover_fallbacks`；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. **统一 v1 视频源插件开发工具包（#368）**：在 `sdk/source-plugin/v1`、`docs/source-plugins/` 与 `scripts/pack-source.mjs` 统一 v1 接口类型、文档及预检／验签流程。\n4. **调整反馈入口（#366）**：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n\n## 修复\n1. **媒体空响应未在解密前拒绝（#369、#370）**：媒体代理在判定／解密前拒绝上游 2xx 空 body，避免空白响应落入解密路径而阻断备选封面回退。\n2. **MacCMS 搜索吞错及 `url=` 包装地址拼参失效（#371）**：修复上游返回 `code != 1`（如禁止关键词搜索）或风控网页时误显示「没有找到相关内容」的问题；修复单 `url=` 包装地址外层直拼 `&ac=` 导致的 404 错误。\n3. **修复 HarmonyOS 预览打包依赖冲突（#367）**：在鸿蒙临时构建配置中剥离桌面更新插件及依赖。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003001`。从标准版 `v3.2.1`／`v3.3.0` 同签名覆盖安装即可保留原有视频源、收藏、观看记录与偏好设置。\n- iOS 的 IPA 与 HarmonyOS 的 HAP 仍需自行重签／签名后安装；Android TV 版随 `tv-v3.3.1` 独立发布。\n\n## 致谢\n- 感谢 @zxsos，以及建议与问题反馈者 `WENSHAO521`、`makisekurisu-jp`。\n\n## 验证\n- 本地 `make check`（`cargo test --lib`、`pnpm build`、i18n、文档链接、体积预算、版本同步与纯壳检查）、`pnpm test:smoke` 通过；正式各平台安装包由 tag `v3.3.1` 触发 Release workflow 构建并发布。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
+          "size": 5353722,
+          "sha256": "47bee6d11fdb6d1c3c15ede2f6edf9c0d45d10bd890f00395785fe7c90044b3a",
           "minOSVersion": "15.0"
         },
         {
@@ -568,6 +578,46 @@
       "tintColor": "3F8DF5",
       "versions": [
         {
+          "version": "1.0.58",
+          "buildVersion": "83",
+          "date": "2026-12-03T05:41:06Z",
+          "localizedDescription": "正式版 · GitHub v1.0.58\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.58\n\n### 评论\n\n- 发表评论时显示平台返回的审核提示。平台要求验证且尚未签发评论编号时，编辑器会保留草稿。\n- 检查主评论时先在游客最新评论首页核对评论编号，再查直达入口。现在能区分游客在列表找到、仅能直达、作者能读到和查询受限。楼中楼按页核对回复编号。\n- 部分评论仍可能出现作者可见、游客未找到。本版改进了状态判断和提示，该现象的原因仍在排查。\n\n### 推荐、动态和播放\n\n- 首页刷新后，第二批新推荐加载完成才会在旧推荐前显示「换一批」。可在「推荐设置」关闭「显示换一批按钮」。\n- 动态页顶栏在滑动中收起或展开时，卡片保持跟手，减少反向跳动。\n- 横屏播放时切到其他应用，再回到轻哩会等一秒后读取当前设备方向，减少意外退出全屏。\n\n快速从桌面返回横屏播放时，真机复测中偶尔出现短暂的横屏占位画面，随后视频恢复。另有锁屏约一分钟后持续黑屏的反馈，仍在排查。\n\n附件为未签名 IPA，需自行签名安装。AltStore Classic 和 SideStore 可使用同一 Release 的 LiLite-source.json 订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.58/LiLite-1.0.58-unsigned.ipa",
+          "size": 35253874,
+          "sha256": "a68979b5526ff8ad05fe9245aeaafb72632e61f442f784c919a571fe3df940c8",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.57",
+          "buildVersion": "82",
+          "date": "2026-12-02T23:57:29Z",
+          "localizedDescription": "正式版 · GitHub v1.0.57\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.57\n\n### MPV 播放 HDR 和杜比视界\n\n- 在 iPhone 或 iPad 上选择 MPV 后，支持硬解的 HDR 和杜比视界视频可直接由 MPV 播放。画面保留 10 位色深和逐帧杜比视界元数据，系统根据屏幕能力显示。\n- 切换画质时保留播放进度、倍速和静音状态。遇到不兼容的视频输出时，自动尝试 AVPlayer。\n- 修复杜比视界截图偏紫，改善 4K HDR 录制 GIF 的流畅度。截图和 GIF 以 SDR 色彩保存。\n\n已在 iPhone 15 Pro Max 上用 HDR10、杜比视界 Profile 5 和 4K Profile 8.4 样片验证播放，检查了画中画、跳转和截图。B 站测试账号此次最高获得 1080p，在线会员 HDR 片源仍待验证。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.57/LiLite-1.0.57-unsigned.ipa",
+          "size": 35248305,
+          "sha256": "748b362f770c97299b28d3bf30f40abb101b82c69b9c8bbd7e863b84511caed3",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.56",
+          "buildVersion": "81",
+          "date": "2026-12-02T20:02:42Z",
+          "localizedDescription": "正式版 · GitHub v1.0.56\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.56\n\n### 首页和动态\n\n- 在「设置 → 外观与布局 → 导航布局」打开「横滑切换主栏目」，就能左右滑动切换首页、动态和我的。开启后，轻点顶栏切换频道和分类。\n- 浏览动态时，顶栏随向下浏览收起，往回滑就展开。分类里移除了「UP 主」，点头像仍可查看该 UP 主的动态。\n- 优化 iPad 顶栏首次出现的位置、多列动态滚动和横滑收尾。调整折叠屏展开与收起后的搜索布局。\n\n### 播放和评论\n\n- 楼内回复在评论区里作为二级页面打开。右滑返回，保留原楼层和阅读位置。点视频链接和短链可直接跳转，返回后接着看。\n- 竖屏视频打开评论时锁住视频切换手势。拖动评论抽屉时，画面和输入栏跟随移动。\n- 快捷收藏、取消收藏和手动选择收藏夹后显示轻哩提示。弹幕密集时也能看清结果。\n- 返回时声音逐渐减弱，中途撤回手势会恢复音量。优化连续打开视频、返回和从小窗还原时的画面与控件。\n- HDR 和杜比视界视频使用系统播放器输出，切回普通画质后恢复所选播放器。\n- 直播间竖屏上下滑动可切换房间。全屏时保留两侧调亮度和音量的手势。\n\n### 设备和系统\n\n- 修复部分重签包搜索投屏设备失败的问题，支持重新搜索和手动添加。\n- 改善 iPhone 备用图标的注册和切换，应用回到前台时同步当前图标。\n- 修复离线缓存选择文件夹、重新授权和迁移时的目录访问问题。\n- iOS 17、18 的液态玻璃选项只作用于底栏，其他控件使用系统样式。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.56/LiLite-1.0.56-unsigned.ipa",
+          "size": 35234006,
+          "sha256": "1d30384ef4dfe37d87fb186fbb904b590ae74c94f75dbd988df91e9cc4879be5",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.55",
+          "buildVersion": "80",
+          "date": "2026-12-02T07:55:58Z",
+          "localizedDescription": "正式版 · GitHub v1.0.55\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.55\n\n**直播**\n\n- 进直播间更快：点开就先显示房间封面，不再黑屏等画面。\n- 从后台回到直播间不再黑屏：先显示离开时的画面，再自动接到直播最新进度。\n- 直播和视频的画中画重新调过：开了自动画中画时回桌面直接进小窗，点回来无缝退回页面里接着播；直播的小窗里不能快进快退。\n- 底部加了渐变（参照官方），弹幕区顶部渐隐。\n\n**视频**\n\n- 竖屏视频上下滑到下一个时不再卡住不播（快滑、慢拖、滑回去都会接着播）。\n- 热门里的竖屏视频也和推荐一样，直接进上下滑的竖屏模式。\n- 番剧、影视的评论数打开就显示，不用先点评论。\n\n**首页、动态、我的**\n\n- 首页顶部标签间距收紧、居中。\n- 动态页顶部改成透明；切换「全部」和分类时标签不再跳。\n- 写动态：进页面就弹出键盘，底部不再先闪一下选项再切成工具栏。\n- UP 主空间顶栏的渐变改柔和，标签吸顶后变成实底。\n- 「我的」旋转屏幕后头像区不再错位；iPhone 横屏用紧凑布局。\n\n**设置和搜索**\n\n- 关闭搜索时页面不再抽动；键盘弹起时搜索结果不再被挡住；收起键盘时列表下面不再露出白条。\n\n**iOS 17、iOS 18**\n\n- 在二级页面打开液态玻璃再返回，底栏不再变成点不动的旧样式。\n- 导航栏标题不再贴着右上角的按钮。\n- 右滑返回时右上角「保存」这类按钮不再被截掉一半。\n- 弹层右上角的 ✕ 改成正圆；动态页顶部状态栏下不再透出内容；设置页标题和搜索框下不再透字。\n- 从「⋯」菜单打开页面时，等菜单收起再进入。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.55/LiLite-1.0.55-unsigned.ipa",
+          "size": 34876642,
+          "sha256": "0d236b60c31ec55158e0d4d7ecbcb8683f37b28cef1ed0b2d3f901df84aa342c",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0.54",
           "buildVersion": "79",
           "date": "2026-12-01T17:46:10Z",
@@ -625,46 +675,6 @@
           "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.49/LiLite-1.0.49-unsigned.ipa",
           "size": 29023476,
           "sha256": "69cf63c953995c0656d71618cf98b53ea80aad5e51bdcd2bc8d748dea532f679",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.48",
-          "buildVersion": "73",
-          "date": "2026-11-29T02:18:38Z",
-          "localizedDescription": "正式版 · GitHub v1.0.48\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.48\n\n**下拉刷新**\n\n- 全部页面的下拉刷新换成新动画：圆环随手指一点点画满，触发后变成带渐变尾巴的旋转弧，刷新完成画出对勾再收回。开启「减弱动态效果」时不旋转。\n- 调整首页「再点一次标签刷新」的判断，应对切到后台再回来时首页自动回顶、刷新的问题。\n\n**一键三连**\n\n- 长按点赞的三连特效重做：点赞、投币、收藏外同时画出渐变进度环，震动逐级加强；三连成功时光点迸发，中途松手圆环回缩。\n- 修复一键三连提示「账号异常,操作失败」而不成功的问题。\n- 三连成功改用轻提示，不再弹框。\n- 未登录时视频页也显示收藏按钮。\n\n**播放列表**\n\n- 稍后再看、收藏夹、UP 主「播放全部」、排行榜的播放列表改为普通页面，可用系统手势返回。\n- 底部的播放列表栏改用系统底部工具栏；展开的列表用系统动画弹出，标题、排序、收藏和分享放在导航栏。\n\n**动态**\n\n- 修复带按钮的附加卡片（如游戏卡的「进入」）多出一张空卡片的问题，按钮移到卡片右侧。\n\n**iPhone Duo**\n\n- 修复从稍后再看等播放列表进入视频时，状态栏跳到屏幕顶部的问题。\n- 各种弹出面板统一为横排栏，内容不再有的被侧边裁掉、有的不裁。\n- 直播间背景不再铺到侧边状态栏后面；开启「播放画面延伸到屏幕边缘」时，内容不再钻到侧边栏下面。\n- 动态页分类栏按标题宽度收缩并居中；展开横屏时，筛选、话题、发动态按钮移到侧边栏，顶栏与卡片对齐。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.48/LiLite-1.0.48-unsigned.ipa",
-          "size": 28925740,
-          "sha256": "db6be047ae22bbb318741c89832a0eedda783853f586f4bcffcb8b0df1fac36f",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.47",
-          "buildVersion": "72",
-          "date": "2026-11-28T13:28:53Z",
-          "localizedDescription": "正式版 · GitHub v1.0.47\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.47\n\n**弹窗与动画**\n\n- 评论输入框和发弹幕输入栏改用系统键盘机制：输入框跟着键盘一起升起和收回，不再跳动、错位或留白；表情、更多、弹幕样式面板直接换到键盘的位置，切换时工具栏不动，点文字即可切回键盘。\n- 评论详情、对话列表、选集、更多内容、展开的播放列表改为系统面板：停在播放器下方，视频保持可见，可下拉关闭，进入下一级也有系统动画。\n- 直播间竖屏的高能用户、醒目留言、弹幕屏蔽等面板，以及动态页的 UP 主面板，改为系统面板。\n- 下拉刷新改为系统样式。\n- 图片查看器改用系统分页滑动；观看历史和云收藏的搜索改为系统搜索框；多选和保存操作栏改为系统底部工具栏。\n- 全屏发弹幕面板打开时，键盘与面板同时弹出。\n\n**更新提醒**\n\n- 修复 GitHub 版不再提醒新版本的问题：回到前台时也会检查（至多每 6 小时一次），提醒不再被其他弹层挡住，GitHub 接口访问失败时改从发布附件读取版本信息。\n\n**搜索**\n\n- 搜索结果各分类页加上左右留白，专栏、直播间、用户和视频结果不再贴边，各页风格统一。\n- 修复切换搜索分类和结果加载时的掉帧。\n\n**播放**\n\n- 修复视频暂停后接续播放时，横版封面一直盖在画面上的问题；竖屏视频不再用横版封面占位。\n\n**iPhone Duo 与大屏**\n\n- 动态页分类栏、视频详情左右分栏的标签栏、搜索结果分类栏、动态详情操作栏改为悬浮液态玻璃胶囊。\n- 动态列表在侧边栏旁留出间隙。\n- 视频详情左右分栏和直播间放大时隐藏系统状态栏。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.47/LiLite-1.0.47-unsigned.ipa",
-          "size": 28875149,
-          "sha256": "b13936acd32e04edf1eec446a77c05794e4c0baa053497a71d33d1ad4c26a8d2",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.46",
-          "buildVersion": "71",
-          "date": "2026-11-28T08:09:25Z",
-          "localizedDescription": "正式版 · GitHub v1.0.46\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.46\n\n**设置**\n\n- 设置重新分类，iPhone 和 iPad 使用同一套目录和搜索；iPad 系统设置式的分栏与表单宽度在横竖屏下保持一致。\n- 精简设置：移除一批偏技术、意义不大的选项，统一使用默认行为（如连接重试、缓冲容量、音画同步、解码顺序、滚动回弹参数、弹幕时长与行高等）。旧的设置备份仍可正常恢复。\n- 删除「页面过渡效果」，页面切换固定使用系统动画；「卡片一镜到底」移到「界面与手势」的实验性功能。\n- 修复关闭设置搜索后列表上移、第一项被搜索框遮住的问题。\n\n**触感**\n\n- 触感反馈默认开启，开关移到「外观与布局 → 界面与手势」。\n- 全应用按操作含义统一震感：切换选择轻点、确认提交稍重、发送和关注等操作按服务器结果给出成功或失败反馈、删除清空给出提醒；打开页面不再震动。滑动调节音量和亮度保持每 5% 一格。\n\n**界面缩放**\n\n- 修复界面缩放不为 100% 时页面顶部和底部的白边、弹层底部被截断、弹出键盘时列表底部多出空白，以及视频详情页顶部伸进状态栏或多出黑边的问题。\n\n**首页与搜索**\n\n- 首页搜索支持从屏幕左边缘右滑返回。\n- iPad 横屏的图标栏悬浮在首页左下角，不再占用一整列。\n\n**播放**\n\n- 双击快进快退时，顶部的进度提示不再闪跳；连点第三下起继续累加，不再弹出控件或弹幕操作。\n- 视频详情页封面点任意位置即可开始播放。\n- iPad 上双指张开进入全屏，全屏中双指捏合退出。\n- 竖屏刷视频：播完自动翻到下一条（播放顺序选了单个循环时继续循环）；弹幕从返回按钮下方开始显示；评论改为贴边抽屉，发弹幕改为键盘上方输入条。\n\n**直播**\n\n- 直播间显示表情包弹幕：整条表情在弹幕和聊天列表中以图片显示，文字里的 [dog] 等小表情内嵌显示。\n- 直播底栏暂停键旁加入「重新连接」按钮。\n\n**评论**\n\n- 评论区限制发言时，发表按钮仍可点按并说明原因；关闭评论输入框时不再跳动。\n\n**侧载**\n\n- 显示名改为 LiLite（中文系统仍显示「轻哩」），修复 SideStore 安装时提示 App ID 名称无效的问题。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.46/LiLite-1.0.46-unsigned.ipa",
-          "size": 28933293,
-          "sha256": "9df7dd244ef9d14b4f62266ef1a5739177fb5cf72a9da661352c902adfb2b810",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.45",
-          "buildVersion": "70",
-          "date": "2026-11-28T02:50:14Z",
-          "localizedDescription": "正式版 · GitHub v1.0.45\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.45\n\n- 修复 iPhone 在 100% 界面缩放下，「我的」「导航布局」「页面动画与回弹」等分组列表左右贴边的问题，恢复系统列表留白。\n- 首页视频卡片的「一镜到底」实验选项延续上一版设置，默认关闭。\n\nGitHub 侧载版，构建 70，本地源码提交 `1419243`。未签名 IPA 需自行签名安装。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.45/LiLite-1.0.45-unsigned.ipa",
-          "size": 29104183,
-          "sha256": "cb56726266555f942cce6f259140fe5510bdd981b3d2b1de45c1cb38947fd239",
           "minOSVersion": "17.0"
         }
       ],
