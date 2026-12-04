@@ -480,13 +480,13 @@
       "tintColor": "FF9500",
       "versions": [
         {
-          "version": "3.3.2",
-          "buildVersion": "3.3.2",
-          "date": "2026-11-26T15:05:45Z",
-          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`793b6d3`）自动合成的全平台预览构建（更新时间：`2026-12-03T20:05:20Z`，测试提交：`27e283a`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（3）\n1. #389 fix(account): render favorites from a persisted detail snapshot before background revalidation（@zxsos，`e39af1f`）\n2. #392 feat(source,settings): add share-code copy and failed-check batch cleanup (#377)（@zxsos，`7616072`）\n3. #396 docs(source): align v1 plugin docs and SDK types with runtime behavior（@zxsos，`0640b5a`）\n\n## 自动跳过的 PR（4）\n- #390 fix(net,source,settings): clarify cross-origin redirect errors and diagnostics (#377)（@zxsos）：与当前测试基线存在代码冲突，已跳过\n- #393 fix(playback): stabilize lock-screen focus, hover state, and nudge timer (#380)（@zxsos）：与当前测试基线存在代码冲突，已跳过\n- #394 fix(playback,media): route direct MP4 streams via /seg with bounded upstream Range passthrough（@zxsos）：与当前测试基线存在代码冲突，已跳过\n- #395 fix(ci): decouple macos runners and enforce xcode 27 sdk check（@zxsos）：与当前测试基线存在代码冲突，已跳过",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.2_ios.ipa",
-          "size": 5684997,
-          "sha256": "b86b9d71a46e8263d3a763f600a07987de79900d30422ee7ec778566a48a5382",
+          "version": "3.4.0",
+          "buildVersion": "3.4.0",
+          "date": "2026-12-04T18:09:06Z",
+          "localizedDescription": "正式版 · GitHub v3.4.0\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.4.0\n\n# HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0` 发布）。\n\n## 新增与优化\n1. **Android 自适应播放轮盘与 3.3.1 回退开关（#398）**：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. **多端首页快捷切源**：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. **Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）**：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. **长滚动页快速回顶／置底按钮与日志上限清理**：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. **收藏详情快照秒开与默认系统字体（#386、#389、#406）**：冷启动「我的」优先从按源与账号隔离的本地快照渲染收藏卡片再后台刷新，显著缩短大收藏量首屏等待；默认采用系统字体栈并移除多余字体切换开关。\n6. **运行期错误边界与发布供应链校验（#409、#410）**：全端接入组件级 `ErrorBoundary` 与 Rust `panic` 脱敏落盘，异常时支持原地重试、返回或重载而不再整页白屏；正式发布起附带 `SHA256SUMS.txt` 校验清单与 SLSA 构建溯源证明，并新增 GitHub Bug 反馈表单。\n\n## 修复\n1. **MP4 直链分段播放与跨源媒体 403 自动恢复（#394、#411）**：直链 MP4 视频源改由 `/seg` 配合 2 MiB 有界 `Range` 透传原生播放，不再误入 HLS 管线；当第三方外链 CDN 拒收站点 `Referer` 返回 HTTP `403` 时自动去 `Referer` 重试并短时记忆，兼顾防盗链站点与无 `Referer` 外链媒体源。\n2. **冷启动源／线路分裂与可见性切回同步风暴（#408）**：`line.json` 记录所属源 ID，冷启动过滤其他源残留线路并按 `capabilities.account` 门控账号启动同步；对可见性切回同步加 300ms 防抖与 5 秒冷却，遇不支持账号的源自动熔断，消除切回设置页卡顿。\n3. **跨源重定向诊断与错误分类清晰化（#377、#390）**：网络诊断与源沙箱逐跳校验重定向，准确区分跨源跳转（`NET_REDIRECT`）与安全策略拒绝（`SEC_POLICY`），防止 URL 关键字误导归类。\n4. **iPhone Duo 折叠几何、移动端转屏安全区、画面增强与锁屏焦点（#373、#375、#380、#393、#399、#400、#403）**：修正 Duo 浅色主题控制台、坐姿半折图文与停靠侧栏避让及原生折痕坐标；保护 Android 首帧安全区与退出全屏方向防回弹；修复画面增强生命周期与跨域显示、锁屏解锁钮键盘焦点保留与定时提示。\n5. **桌面／移动端交互细节与老 WebView 兼容（#410）**：为 `:focus-visible`／`:hover` 伪类加兼容保护，修复帖子分类与快捷切源失败误显空态、扫码配对焦点陷阱与忙碌态防误关、轮盘抓手指针捕获丢失误提交及非 Android 端隐藏无效画面按钮选项。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携压缩包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3004000`。沿用相同签名证书，可从 `v3.3.x` 直接覆盖升级，保留已导入视频源、收藏、观看记录与偏好设置。\n- iOS 的 IPA 与 HarmonyOS 的 HAP 为未签名包，需自行签名后安装。Android TV 独立发布（见 `tv-v3.4.0`）。\n- 本版发布资产附带 `SHA256SUMS.txt` 与 GitHub SLSA 构建溯源证明，可用于核验下载完整性。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`、`haodayitiaolong`、`enjue`。\n\n## 验证\n- [标准版 CI #47390565818](https://github.com/zxsos/HGhubX/actions/runs/47390565818)：`Frontend build`（`49s`）、`Rust check and test`（`3m22s`）、`Browser smoke`（`5m4s`）、`Playback (core)`（`2m11s`）、`Playback (extended)`（`2m17s`）全部通过。\n- [TV CI #47390565224](https://github.com/zxsos/HGhubX/actions/runs/47390565224)：TV 构建、遥控器验收与 TV 回归（`1m36s`）通过。\n- 本地 `make docs budget purity i18n workflows release-check`、标准版 `pnpm build` 与 TV 版 `make test-tv` 全部通过（exit `0`）。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
+          "size": 5519253,
+          "sha256": "668ed0c90c765950ede35519d84d86192b58cb96ee111f862b258414a07d67a4",
           "minOSVersion": "15.0"
         },
         {
@@ -578,6 +578,16 @@
       "tintColor": "3F8DF5",
       "versions": [
         {
+          "version": "1.0.61",
+          "buildVersion": "86",
+          "date": "2026-12-04T18:25:32Z",
+          "localizedDescription": "正式版 · GitHub v1.0.61\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.61\n\n### 界面\n\n- 新增「顶栏渐变模糊」（设置 › 外观与布局，默认开启）：首页顶栏的头像、搜索、消息和分区标签悬浮在内容上方，下面的内容向上逐渐模糊淡出；动态页顶栏同样处理。不喜欢可以在设置里关掉，回到原来的样子。\n- iOS 17/18：动态页顶栏上方的状态栏位置不再透出列表内容。\n- iPad：调整了首页和动态顶栏给顶部标签栏让位的方式，针对横屏来回切换「首页 / 动态」时首页顶栏跳一下的问题。\n\n### 播放\n\n- 播放内核选 AVPlayer 时最高 2 倍速：AVPlayer 超过 2 倍会卡成幻灯片、没有声音。倍速面板、长按加速、键盘和设置里的倍速列表都只到 2 倍，设成更高时按 2 倍播放；换回 mpv 后恢复原来设置的倍速。\n- 竖屏视频流的长按加速触发时间从 0.38 秒缩短到 0.25 秒，和普通播放器一致。\n\n### 评论\n\n- 修复图片按钮在所有评论区都是灰的、发不了带图评论的问题，视频截图工具也恢复可用。\n- 回复评论时不再显示图片按钮；只有图片没有文字时，发送前就提示要写点文字；修改文字后上一次的错误提示会消失。\n- iPhone Duo 外屏的评论输入面板铺满整个宽度，文字不会钻到时钟和 Wi‑Fi 图标下面。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.61/LiLite-1.0.61-unsigned.ipa",
+          "size": 35316205,
+          "sha256": "2be9744f29ebf8a5cbd6427c7ca9ec926bf4fafd30f5e594f24bdbf88ecf46e9",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0.60",
           "buildVersion": "85",
           "date": "2026-12-04T01:13:54Z",
@@ -665,16 +675,6 @@
           "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.52/LiLite-1.0.52-unsigned.ipa",
           "size": 34346227,
           "sha256": "7ed927276143e9040dd4c848d2d5cd9e335aa6fcc3a9ca8fe732bf1245910c44",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.51",
-          "buildVersion": "76",
-          "date": "2026-11-30T17:52:41Z",
-          "localizedDescription": "正式版 · GitHub v1.0.51\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.51\n\n**评论**\n\n- 评论详情（楼内）重做打开过程：直接停在要看的那条，不再先抽动再跳位置，点得早也一样；从「相关回复」点进较后面的楼层时，可以往上翻看前面的回复。\n- 楼内滚动更顺：表情图片没到时先占好位置，短评论不再反复计算「展开」。\n- 「展开更多评论」按官方位置放进评论列表里，点一下就地展开，不再跳页。\n- 粉丝装扮卡与序号不再叠在一起；收藏集装扮按官方的样子显示勋章和序号。\n- 评论详情去掉下拉刷新。\n- 点赞、点踩、分享、回复换成同一套图标；「置顶」与正文同一行；回复预览显示表情图片；「展开」和文字同一行；评论字号跟随应用字体设置。\n- 滚动、按压时，名字、点赞图标不再从别的行掉下来。\n\n**播放**\n\n- 弹幕设置加「弹幕速度」，0.5 到 2 倍。\n- 双击中间始终是暂停或播放：快进、快退之后接着双击中间，不再被算成继续跳。\n- 双击快进、快退之后，隔开的单击不再当成继续跳。\n- 长按倍速的提示换成半透明的细胶囊；视频页按钮行跟着界面缩放。\n- 充电专属视频可以从简介或播放失败处去充电，充完自动刷新。\n- 后台没有东西在播时放开音频，不再和别的设备抢耳机；后台打开的视频等回到前台再播。\n\n**直播间**\n\n- 「更多」里加「弹幕设置」，弹幕的大小、速度、区域可以在直播间里直接调。\n- 竖屏直播铺满画面，聊天不再盖在中间那条画面上。\n- 聊天和输入条重做：连续开合键盘时整块一起升降，聊天不再变空白、不再一行行抽动。\n- 赛事直播间的「选手评分」显示选中的比赛。\n\n**动态与首页**\n\n- 修复动态页偶尔一直转圈、整页空白。\n- 修复推荐里「上次看到这里」前面空出一格。\n- 动态回到后台再回来停在原来的位置；有新动态时，下拉和再点一次底栏都能刷出来。\n- 动态详情、动态首页、收藏、直播等标签页可以左右滑动切换，点标签不再抽动。\n- 首页搜索页的打开、关闭动画重做：不再先黑一下，键盘跟着一起收起，右滑返回直接滑出。\n- 首页推荐里的直播卡标「直播」；推荐设置加「首页推荐不显示竖屏视频」。\n- 关注列表顶部重排：标题居中，搜索框一直显示，关注分组变成带人数的标签，可以左右滑动切换；排序和更多收成两个图标。\n- 左右滑动的列表滑过之后，两侧留白不再少一边（iOS 27.3）。\n\n**页面**\n\n- 作品详情、小站、通讯录、发动态、空间资料改成推入的二级页并重做版式；动态页右上角只留发布按钮。\n- 从观看记录等带搜索的列表进视频、番剧、直播时，系统的返回键不再盖在画面上；滑动返回后列表不再空白。\n- 「我的」头像滑进灵动岛的动画重做。\n- 聊天设置的「置顶聊天」、登录记录可以正常读取；编辑资料里的头像不再空白；「我的追番」不再停在占位格子，更新日历按北京时间。\n- 在任意深的页面里点外部链接，都开在最上面；正全屏或横屏时先退回竖屏。\n\n**设置**\n\n- 「外观与布局」加「应用图标」：默认、樱粉、薄荷、暮紫、暖橙、夜空、简约、墨黑八款可选。\n- 「界面与手势」加「切换导航栏时震动」，可以单独关掉。\n\n**iPhone Duo、iPad 与 iOS 18**\n\n- Duo：播放器支持悬停折叠；视频页在外屏和展开横屏铺满整屏；全屏按钮让开铰链与相机；开合与转向不再退出全屏或卡住。\n- Duo：回桌面、开合之后，各页、评论和写到一半的内容都停在原处。\n- iOS 18：进出视频页底栏不再跳动，进设置页标题和搜索框不再突然出现，收键盘时页面下半截不再露白。\n- iPad：侧边导航进设置不再冒出第二条导航栏。\n\n**闪退**\n\n- 修复离开视频页时弹幕层引起的闪退（主要在 iOS 17）。\n- 修复系统拒绝转屏时的闪退。\n- 修复记笔记、编辑动态清掉草稿时的闪退。\n- 未登录首次启动不再误报「账号已切换」。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.51/LiLite-1.0.51-unsigned.ipa",
-          "size": 34237463,
-          "sha256": "0bbe481135b344e1b05b55b0a91416c88661f603e5b38c26cda991b420ab14dc",
           "minOSVersion": "17.0"
         }
       ],
