@@ -480,13 +480,23 @@
       "tintColor": "FF9500",
       "versions": [
         {
+          "version": "3.5.3",
+          "buildVersion": "3.5.3",
+          "date": "2026-12-06T06:48:32Z",
+          "localizedDescription": "正式版 · GitHub v3.5.3\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.5.3\n\n# HGhubX v3.5.3\n\n本版带来统一跨平台局域网互联与「播放接力」、全端多屏幕比例与折叠形态统一布局、官方语言包按需下载与全端语义化多语言、桌面/移动界面重构与性能深度优化、插件声明式登录表单，以及旧版 Safari 启动、HarmonyOS 深色模式与日志导出等多项跨端修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.0`）。\n\n## 新增与优化\n1. **统一跨平台局域网互联与「播放接力」（#461、#466、#467）**：桌面端、手机端与 Android TV 现可通过「设置 → 局域网互联」可视化空间互联视图相互发现、配对并双向同步视频源、收藏、观看记录、屏蔽标签与线路偏好；播放页支持一键「播放接力」将当前剧集与进度无缝转交至局域网内已配对设备。已配对设备支持后台静默在线发现、固定端口优先直连与离线卡片直接重连，并保留与旧版 `tv-v3.4.0`/`3.4.1` 及浏览器推源的兼容互通。\n2. **全端屏幕比例与折叠形态统一布局（#478）**：针对 `21:9` 细长外屏、`16:10`/`3:4` 阔屏、`1:1`–`4:3` 大折叠内屏、上下小折叠悬停与三折屏/平板建立统一的屏幕比例分档；Android、HarmonyOS 与 iPad/iOS 展开或横置时共享 `2/3 + 1/3` 左侧观影与右侧「详情 / 选集 / 评论」侧停面板、`1/2 + 1/2` 书本分栏、悬停坐姿深色播控台及「设置」左右主从双栏（直接内嵌「视频源」与「局域网互联」空间视图），大折叠展开与平板旋转不再误入手机横屏全屏；伴随弹层自动切为不遮挡中心画面的右侧抽屉，登录、选线、局域网互联等独立弹层原地升级居中弹窗，开合旋转全程不卸载、不丢失输入焦点与已填内容。\n3. **官方语言包与全端多语言升级（#436–#441、#443、#450、#465、#469）**：除内置简体中文、繁体中文与英文外，可在「设置 → 语言」及底部悬浮语言入口按需下载官方语言包（首批上线 100% 覆盖的泰语 `ไทย` 社区语言包）；全端界面文案与后端运行期报错完成统一语义化本地化，非中文界面不再残留硬编码中文提示，且非中文语言包缺词默认回退内置英语。\n4. **桌面与移动端界面体验升级（#434、#441、#447、#448、#453）**：桌面端重构宽屏布局与主从式设置界面；移动端集中打磨 23 项布局、触控热区、安全区与弹窗细节；竖屏封面容器自适应宽屏封面，以模糊背景填充避免裁切画面主体。\n5. **插件声明式登录表单与账号子能力（#464）**：视频源插件可按需声明自定义登录/注册/资料编辑字段及账号子能力开关，未声明的既有插件继续保持默认兼容。\n6. **全端启动、渲染、体积与播放性能优化（#456、#458、#459、#460、#463、#470、#471）**：拆分状态更新上下文、防抖本地存储写入、懒加载设置弹窗并瘦身冷启动包体积；优化播放手势重排、HLS 首帧起播、Rust QuickJS 桥接与本地媒体回环连接复用；全端正式构建保持极致体积优化，HarmonyOS 启用原生库压缩大幅减小 `.hap` 体积；「微光效果」现与「画面增强」「平衡音量」统一默认关闭，可按需在播放设置开启。\n\n## 修复\n1. **Safari < 17（iOS ≤ 16 / macOS 12.7）冷启动 `TypeError`（#474）**：旧版 Safari/WebKit 启动时因 `modulepreload` polyfill 触发严格内容安全策略拦截报错 -> 移除该 polyfill 后恢复正常冷启动，同时保持严格安全策略不变。\n2. **HarmonyOS 诊断日志导出、跟随系统深色模式与系统栏配色（#462、#475、#476）**：点击「导出诊断日志」无法调起系统分享/另存为弹窗、「跟随系统」深色模式始终停在浅色且深色态状态栏图标发黑 -> 启动阶段注册原生分享桥接并取消交互弹窗 15 秒超时，接入鸿蒙原生深浅色配置与前后台复核并同步状态栏/导航栏图标色与窗口底色，同时对齐 GPU/缓存保护、去重沉浸系统栏调用并加固低内存与卡死路径。\n3. **跨端播放设置弹层、旧版 WebView 样式回退、继续观看与雷达绘制（#451、#452、#454、#467、#477）**：无模糊平台弹层透底、底栏安全区重复留白、窄屏设置行半行折行与「倍速」裁切、旧版 WebView 下 `color-mix()` 不可见与按钮圆角/iOS 层叠覆盖异常，以及播放后「继续观看」封面同步滞后与局域网互联雷达轨道挤压变形 -> 统一实色背景层级、单点安全区扣除、紧凑自适应折行、旧版样式兼容回退、封面实时刷新与正圆轨道绘制。\n4. **播放音频与 GPU 资源释放（#459）**：播放切换及退出时残留音频上下文与画布缓存 -> 及时释放音频上下文与 GPU 画布资源。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005003`），可从 `v3.4.x`/`v3.3.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及泰语语言包翻译贡献者 `TheerasakPing`。\n\n## 验证\n- [标准版 CI #47616910616](https://github.com/zxsos/HGhubX/actions/runs/47616910616)、[TV CI #47616910685](https://github.com/zxsos/HGhubX/actions/runs/47616910685) 与 [语言包校验 #47616910687](https://github.com/zxsos/HGhubX/actions/runs/47616910687) 全量通过。\n- 六平台发布与预览构建链（Windows、macOS Universal、Linux、Android、iOS、HarmonyOS `.hap`）已通过验证；已在 Ubuntu 26.04（`amd64.deb`）与 Android 实机（`SM_S9110` `arm64.apk`）完成从 `3.4.1` 覆盖升级验证。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.3/HGhubX_3.5.3_ios.ipa",
+          "size": 6108530,
+          "sha256": "3314b8546ea73ac974eb2eca345eb42003a2372132a33486c823102cdf261f72",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.4.1",
           "buildVersion": "3.4.1",
-          "date": "2026-12-05T09:10:12Z",
-          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`49c62e6`）自动合成的全平台预览构建（更新时间：`2026-12-05T20:04:56Z`，测试提交：`02481e9`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #461 feat(lan,ui,tv): add unified cross-platform LAN interconnect and play handoff（@zxsos，`a2dad98`）",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.1_ios.ipa",
-          "size": 6050511,
-          "sha256": "9cd4eb7c51aafbd534185de3c065a0ff4e2997a82253be4fb385130f1b2e902f",
+          "date": "2026-12-04T23:11:15Z",
+          "localizedDescription": "正式版 · GitHub v3.4.1\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.4.1\n\n# HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0`）。\n\n## 新增与优化\n1. **移动端播放交互与画面按钮自定义（#418、#423）**：支持长按画面加速并单手上滑锁速、顶栏点击 `HD/SD` 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. **桌面端开放「平衡音量」（#419）**：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. **iOS 与 HarmonyOS 原生体验补齐（#420、#421）**：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. **全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）**：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 `.json`／`.hgsrc` 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. **快捷切源、回顶／置底与启动加速（#386、#389、#406）**：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6. **容错保护、日志清理与反馈入口（#409、#410、#417）**：全端接入错误边界（异常可原地重试／返回）；支持日志体积上限与一键清理；「关于与反馈」提供 Telegram 反馈群与 GitHub 反馈表单；发布资产附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\n\n## 修复\n1. **播放与媒体加载（#394、#411）**：修复 MP4 直链视频源无法播放的问题；跨源媒体遇 `403` 自动去 `Referer` 重试并短时记忆。\n2. **启动线路同步与卡顿（#408）**：修复切源冷启动保留旧源线路及切回应用高频同步导致的设置页卡顿。\n3. **跨源诊断与多端交互（#373、#375、#377、#380、#390、#410）**：清晰区分跨源重定向与安全拦截；修复 iPhone Duo 布局与折痕、转屏安全区、画面增强、锁屏焦点、老 WebView 兼容及窄屏／浅色显示问题。\n4. **构建与告警清理（#424、#425、#426）**：清理跨平台构建、打包与 CI 告警。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3004001`），可从 `v3.3.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.4.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`、`haodayitiaolong`、`enjue`。\n\n## 验证\n- [标准版 CI #47441465143](https://github.com/zxsos/HGhubX/actions/runs/47441465143) 与 [TV CI #47441465111](https://github.com/zxsos/HGhubX/actions/runs/47441465111) 全量通过。\n- [Release · v3.4.1 #47442579826](https://github.com/zxsos/HGhubX/actions/runs/47442579826) 六平台构建与发布全部通过。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
+          "size": 5519883,
+          "sha256": "114db4d7159383781a3f68d653dd498fe6a1f066a5d24807537616db2c5f01cb",
           "minOSVersion": "15.0"
         },
         {
@@ -578,6 +588,16 @@
       "tintColor": "3F8DF5",
       "versions": [
         {
+          "version": "1.0.64",
+          "buildVersion": "89",
+          "date": "2026-12-06T04:49:53Z",
+          "localizedDescription": "正式版 · GitHub v1.0.64\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.64\n\n### 新功能\n\n- 签名到期提醒（自签安装）：设置 › 关于与支持 › 版本与更新 › 签名到期提醒，默认开启。可以看到签名类型和到期时间。免费 Apple ID 签名从到期前两天起每天提醒，最后一天每隔几小时提醒一次；其他证书从到期前一周起每天提醒。用 AltStore / SideStore 装的，点提醒可以直接打开它们刷新。\n- 巨魔（TrollStore）安装可以在应用内直接更新：点「立即更新」交给 TrollStore 下载安装。越狱等其他安装方式会先试 TrollStore，没有的话在 Safari 里下载安装包。\n- 「发现新版本」弹窗重做：显示应用图标和版本变化，更新说明按标题、列表排好，太长时可以滚动。\n- 直播小窗可以甩到或拖到屏幕两侧收起，声音照常播放；点边上的把手或往里拉就放出来。点播小窗不变。\n\n### 改进\n\n- 播放器里选的「画面尺寸」只对当前视频有效，换视频后回到设置里的「视频比例」。全屏「更多」里「画面尺寸」挪到了「播放方式」前面。\n- 顶栏渐变模糊在深色模式下不再发灰发脏；设置等二级页面的标题栏也改成逐渐淡出的柔和边缘。\n- 推入、返回子页面时，标题和搜索框跟着页面一起滑动，不再原地淡入淡出。\n- 从链接打开视频时提前请求视频详情；mpv 内核从头播放时少一次多余的定位，起播更快。\n- 观看记录、离线缓存合集和播放器进度预览更流畅。\n\n### 修复\n\n- 评论区「删除这条评论？」的确认框从这条评论的 ⋮ 旁边弹出，不再跑到列表顶上或左上角。\n- AVPlayer 内核：「自动画中画」关着时，回桌面不再自己进小窗，和 mpv 内核一致。\n- AVPlayer 内核：「更多 → 画中画」按钮恢复可用。\n- 全屏面板里的「隔空播放」不再自己闪出一个高亮框。\n- 换回默认主题后，「我的」等分组列表的卡片之间不再露出白条；主题页「使用中」那一行的分隔线补全。\n- 观看记录、关注等带搜索框的页面，从左边缘滑动返回又取消后，不再变成大标题。\n- iOS 17 上首页长按卡片弹菜单时，如果卡片已经不在屏幕上，不再闪退。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.64/LiLite-1.0.64-unsigned.ipa",
+          "size": 35911770,
+          "sha256": "b1834e361028196e3f23f9563fbb4c93618cd759a3ce72dd8f2e3b8a7e3a9a9a",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0.63",
           "buildVersion": "88",
           "date": "2026-12-05T11:58:51Z",
@@ -665,16 +685,6 @@
           "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.55/LiLite-1.0.55-unsigned.ipa",
           "size": 34876642,
           "sha256": "0d236b60c31ec55158e0d4d7ecbcb8683f37b28cef1ed0b2d3f901df84aa342c",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.54",
-          "buildVersion": "79",
-          "date": "2026-12-01T17:46:10Z",
-          "localizedDescription": "正式版 · GitHub v1.0.54\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.54\n\n**播放**\n\n- 定时关闭：到点会执行选的动作（暂停、退出等），倒计时中途也能改；离开视频不再误触发，直播间同样有效（#18）。\n- 倍速设置后立即生效，暂停和缓冲中设置也算数（#19）。\n- 三连的圆圈在点赞、投币、收藏上一致。\n- 后台绘制、离开页面、画中画交接时的几处崩溃。\n- 弹幕开关图标重画，视频页、直播间、全屏面板用同一个。\n\n**弹层**\n\n- 更多、定时关闭、长按评论、直播设置等弹层重做，按钮和间距统一。\n- 评论详情的阴影改轻；评论的长按菜单打开时不再和下面的评论叠在一起，按住再滑不再闪细线。\n- 分享到 QQ、微信等改为视频链接。\n- 硬币和经验页恢复成之前的样子。\n\n**直播**\n\n- 折叠屏展开时侧栏铺满，不再有黑边和黑线；弹幕区顶部渐隐。\n\n**iOS 17、iOS 18**\n\n- 底栏下滑收起改成小圆钮的样式，弹键盘时不再跟着上移。\n- 导航栏的「⋯」统一成圆钮，按下时不再被切平；弹层右上角的按钮不再叠两层。\n- 宽屏下设置、离线缓存等页面的边距。\n\n附件为未签名 IPA，需要自行签名安装；`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.54/LiLite-1.0.54-unsigned.ipa",
-          "size": 34765259,
-          "sha256": "289ce195f95ea6afe94cd9eddac44f13b43547a65698c46e94cb1f219a83d454",
           "minOSVersion": "17.0"
         }
       ],
