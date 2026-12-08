@@ -370,6 +370,16 @@
       "tintColor": "2F80ED",
       "versions": [
         {
+          "version": "0.9.9",
+          "buildVersion": "215",
+          "date": "2026-12-07T14:51:37Z",
+          "localizedDescription": "正式版 · GitHub v0.9.9\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.9\n\n# AirSIM 0.9.9\n\n- iPhone / Apple Watch：0.9.9（215）。\n- Android Standalone / AVF Bridge：0.9.9（150）。\n- AVF Linux Agent 仍为 v0.4.7；本次不包含 MU300 固件更新或 Relay 服务重新部署。\n\n## 通话与 SIM\n\n- 统一设备 SIM 标识解析、卡槽刷新和云端自检的选择规则，改进 Redmi 等设备的卡槽记录。\n- 回拨优先使用原通话设备和 SIM；原记录无法确定可用设备或 SIM 时，改用拨号页当前选择，不再仅因旧记录缺失而阻止回拨。当前设备仍须满足正常拨号条件。\n- 改进系统接听／发起通话的本地记录保存、来电联系人姓名展示及 iPhone / Watch 停止响铃同步。\n- Android Standalone 在运营商通话进入 ACTIVE 后立即上报接通状态，不再等待 PCM 媒体就绪；媒体连接状态仍单独报告。改善实际已接通但界面停在“等待接通”的情况。\n\n## 短信与安卓界面\n\n- Standalone 内加入本机电话、通话记录及短信页面，采用 Material 风格，保留已有主机服务和配对方式。\n- 改进短信持久标识、重复事件处理、收件箱补查和敏感短信占位通知恢复。\n- 正文恢复依赖系统权限及收件箱实际可读内容；无法读取时不伪造短信内容。\n\n## iPhone 使用体验\n\n- 首次使用及设置页增加 Android Standalone 下载入口和 GitHub 最新稳定版提示。\n- 快捷指令可开启／关闭 AirSIM 灵动岛显示。\n- 开屏新功能说明同步更新。\n- App Store / TestFlight 渠道关闭外部 IPA 更新；GitHub 重签渠道保留相应更新能力。\n\n## 分发文件\n\n- `AirSIM-Android-Standalone-0.9.9.apk`：推荐；内置 Agent，无需 AVF Linux。\n- `AirSIM-Android-AVF-0.9.9.apk`：旧 AVF 部署的 Android Bridge。\n- `AirSIM-iOS-0.9.9-build215-unsigned.ipa`：含 Watch 的未签名包。\n- `AirSIM-iOS-0.9.9-build215-sideload-unsigned.ipa`：不含 Watch 的未签名包。\n- LICENSE、NOTICE、THIRD_PARTY_NOTICES.md、SHA256SUMS.txt。\n\n正式 Android APK 使用既有发布证书。Debug 与正式包签名不同，不要为覆盖安装而卸载或清除配对数据。公开 IPA 必须自行重签，不能直接安装或上传 TestFlight。\n\n## 验证与限制\n\n发布验证记录见 [0.9.9 发布检查](https://github.com/kai-wu-cortex/AirSIM/blob/v0.9.9/docs/reviews/2026-12-07-release30.md)。自动化测试不能替代所有客户机型的通话与音频实测。远程邀请及音频隔离实验保持默认关闭；设备、权限和运营商能力限制仍然适用。\n\nGitHub Release、TestFlight 上传、Apple 处理及 App Store 审核是独立步骤，实际状态以各渠道为准。",
+          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.9/AirSIM-iOS-0.9.9-build215-sideload-unsigned.ipa",
+          "size": 8876004,
+          "sha256": "0d9c0622e1dbe9325b76ca5b698d7c55621296f41bf9f0a8a4bb81d128af7b89",
+          "minOSVersion": "16.3"
+        },
+        {
           "version": "0.9.8",
           "buildVersion": "208",
           "date": "2026-11-30T18:32:27Z",
@@ -480,6 +490,26 @@
       "tintColor": "FF9500",
       "versions": [
         {
+          "version": "3.6.3",
+          "buildVersion": "3.6.3",
+          "date": "2026-12-07T19:47:17Z",
+          "localizedDescription": "正式版 · GitHub v3.6.3\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.6.3\n\n# HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 `tv-v3.6.2`）。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 `SEC_POLICY` 与 `MEDIA_NET` 细分为 `SEC_POLICY_HTTPS_DOWNGRADE`/`SEC_POLICY_HTTPS_ONLY`/`SEC_POLICY_PRIVATE_ADDR`/`SEC_POLICY_ALLOWLIST`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. **按视频源自适应封面卡片比例（#577）**：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 `3:4`，按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 档位（支持插件可选声明 `manifest.media.coverAspect`），消除横版封面源上下黑边。\n3. **桌面与 Android 应用内更新启用加速镜像回退（#576）**：Windows、macOS、Linux 与 Android 标准版下载更新包时统一接入官方直连与加速镜像候选回退（代理态优先官方直连、直连态优先加速镜像并回退官方直连），版本元数据、SHA-256 校验与桌面端内置公钥验签边界保持不变。\n4. **桌面三端「窗口置顶」按钮与全局快捷键（#573、#539）**：Windows、macOS 与 Linux 桌面端标题栏新增「窗口置顶」按钮与全局快捷键 `Ctrl/⌘+Shift+P`（支持快捷键面板查阅，仅当前会话生效；遇 Linux 原生 Wayland 合成器限制时明确提示而不假高亮）。\n\n## 修复\n1. **小米 HyperOS 等设备应用内更新误报「已安装更高版本」（#575）**：此前应用内更新缓存包固定写入 `hghubx-android-update.apk`，连续跨版本升级易命中系统安装器同 URI 缓存导致误报 -> 改为带版本号与短摘要的唯一文件名并在落盘前清理旧包，拉起系统安装器时补齐 `FLAG_ACTIVITY_NEW_TASK`、文件名 `ClipData` 与显式 URI 读授权。\n2. **Android 从 Telegram 等应用点开 JSON 唤起卡在深蓝屏且无法返回（#579）**：此前外部应用通过 `startActivityForResult` 唤起时会在调用方任务栈顶新建无 WebView 的第二个 `MainActivity` -> 新增轻量透明中转页承接外部 JSON 与 `hghubx://import` 深链，暂存后拉起唯一主任务派发导入并立即退出，同时为 `MainActivity` 补齐重复实例转发与兜底退出。\n3. **浏览器模式 Cloudflare 验证窗转圈、通过后复弹与闪现裸 HTML 乱码（#574）**：此前子帧白名单拦截验证沙箱、无感探测脚本被误判为验证页且关闭前曝光目标 HTML -> 放通验证子帧、收紧判定与快路径并发冷却，展示前预注入主题与仅挑战隔离并在离开验证页时 0ms 静默关闭，桌面/Android/iOS/HarmonyOS 统一收敛为紧凑主题验证卡片。\n4. **视频源上游 404 返回空数组时「测试源 / 一键检测」误报正常（#578）**：此前源插件吞错返回 `{ items: [] }` 时健康检查仍报「正常 · 0 条」 -> 非搜索类默认列表探测要求结果非空，空列表标作检测未通过并归入「检测未通过」与「清理未通过」。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006003`），可从 `v3.6.x`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.6.2`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #580 标准版 CI #47895193639](https://github.com/zxsos/HGhubX/actions/runs/47895193639)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI #47895193623](https://github.com/zxsos/HGhubX/actions/runs/47895193623) 与 [i18n Packs Check #47895193688](https://github.com/zxsos/HGhubX/actions/runs/47895193688) 全量通过。\n- [PR #579 CI #47892868959](https://github.com/zxsos/HGhubX/actions/runs/47892868959)、[PR #578 CI #47890682782](https://github.com/zxsos/HGhubX/actions/runs/47890682782)、[PR #575 Android 构建预演 #47861691337](https://github.com/zxsos/HGhubX/actions/runs/47861691337) 与 [PR #574 七端预览构建 #47878340293](https://github.com/zxsos/HGhubX/actions/runs/47878340293) 全部通过。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
+          "size": 6879812,
+          "sha256": "12d1e237b0ef70872dc8440029274fd9b1bee5c1be3af7426fe119a587796b1d",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "3.6.2",
+          "buildVersion": "3.6.2",
+          "date": "2026-12-07T17:15:04Z",
+          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`efe8353`）自动合成的全平台预览构建（更新时间：`2026-12-07T17:24:35Z`，测试提交：`22bb9a8`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #574 fix(source,ui): fix browser-mode challenge subframes and use compact themed verification dialogs（@zxsos，`d8c89b3`）",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.6.2_ios.ipa",
+          "size": 6724925,
+          "sha256": "a2faf7d16328963b71a2f8a23b818885a68bfb02d0f51eaaae96a157c42f5807",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.6.1",
           "buildVersion": "3.6.1",
           "date": "2026-12-07T07:06:38Z",
@@ -548,36 +578,6 @@
           "size": 6108530,
           "sha256": "3314b8546ea73ac974eb2eca345eb42003a2372132a33486c823102cdf261f72",
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.4.1",
-          "buildVersion": "3.4.1",
-          "date": "2026-12-04T23:11:15Z",
-          "localizedDescription": "正式版 · GitHub v3.4.1\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.4.1\n\n# HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0`）。\n\n## 新增与优化\n1. **移动端播放交互与画面按钮自定义（#418、#423）**：支持长按画面加速并单手上滑锁速、顶栏点击 `HD/SD` 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. **桌面端开放「平衡音量」（#419）**：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. **iOS 与 HarmonyOS 原生体验补齐（#420、#421）**：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. **全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）**：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 `.json`／`.hgsrc` 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. **快捷切源、回顶／置底与启动加速（#386、#389、#406）**：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6. **容错保护、日志清理与反馈入口（#409、#410、#417）**：全端接入错误边界（异常可原地重试／返回）；支持日志体积上限与一键清理；「关于与反馈」提供 Telegram 反馈群与 GitHub 反馈表单；发布资产附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\n\n## 修复\n1. **播放与媒体加载（#394、#411）**：修复 MP4 直链视频源无法播放的问题；跨源媒体遇 `403` 自动去 `Referer` 重试并短时记忆。\n2. **启动线路同步与卡顿（#408）**：修复切源冷启动保留旧源线路及切回应用高频同步导致的设置页卡顿。\n3. **跨源诊断与多端交互（#373、#375、#377、#380、#390、#410）**：清晰区分跨源重定向与安全拦截；修复 iPhone Duo 布局与折痕、转屏安全区、画面增强、锁屏焦点、老 WebView 兼容及窄屏／浅色显示问题。\n4. **构建与告警清理（#424、#425、#426）**：清理跨平台构建、打包与 CI 告警。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3004001`），可从 `v3.3.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.4.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`、`haodayitiaolong`、`enjue`。\n\n## 验证\n- [标准版 CI #47441465143](https://github.com/zxsos/HGhubX/actions/runs/47441465143) 与 [TV CI #47441465111](https://github.com/zxsos/HGhubX/actions/runs/47441465111) 全量通过。\n- [Release · v3.4.1 #47442579826](https://github.com/zxsos/HGhubX/actions/runs/47442579826) 六平台构建与发布全部通过。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
-          "size": 5519883,
-          "sha256": "114db4d7159383781a3f68d653dd498fe6a1f066a5d24807537616db2c5f01cb",
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.3.1",
-          "buildVersion": "3.3.1",
-          "date": "2026-12-02T02:53:45Z",
-          "localizedDescription": "正式版 · GitHub v3.3.1\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.3.1\n\n# HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **自动检查与桌面／Android 应用内更新（#363、#367）**：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. **通用多图床备选封面回退（#369、#370）**：视频源可在列表、详情、排行、帖子与专题返回可选 `cover_fallbacks`；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. **统一 v1 视频源插件开发工具包（#368）**：在 `sdk/source-plugin/v1`、`docs/source-plugins/` 与 `scripts/pack-source.mjs` 统一 v1 接口类型、文档及预检／验签流程。\n4. **调整反馈入口（#366）**：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n\n## 修复\n1. **媒体空响应未在解密前拒绝（#369、#370）**：媒体代理在判定／解密前拒绝上游 2xx 空 body，避免空白响应落入解密路径而阻断备选封面回退。\n2. **MacCMS 搜索吞错及 `url=` 包装地址拼参失效（#371）**：修复上游返回 `code != 1`（如禁止关键词搜索）或风控网页时误显示「没有找到相关内容」的问题；修复单 `url=` 包装地址外层直拼 `&ac=` 导致的 404 错误。\n3. **修复 HarmonyOS 预览打包依赖冲突（#367）**：在鸿蒙临时构建配置中剥离桌面更新插件及依赖。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003001`。从标准版 `v3.2.1`／`v3.3.0` 同签名覆盖安装即可保留原有视频源、收藏、观看记录与偏好设置。\n- iOS 的 IPA 与 HarmonyOS 的 HAP 仍需自行重签／签名后安装；Android TV 版随 `tv-v3.3.1` 独立发布。\n\n## 致谢\n- 感谢 @zxsos，以及建议与问题反馈者 `WENSHAO521`、`makisekurisu-jp`。\n\n## 验证\n- 本地 `make check`（`cargo test --lib`、`pnpm build`、i18n、文档链接、体积预算、版本同步与纯壳检查）、`pnpm test:smoke` 通过；正式各平台安装包由 tag `v3.3.1` 触发 Release workflow 构建并发布。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
-          "size": 5353722,
-          "sha256": "47bee6d11fdb6d1c3c15ede2f6edf9c0d45d10bd890f00395785fe7c90044b3a",
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.3.0",
-          "buildVersion": "3.3.0",
-          "date": "2026-11-30T22:01:11Z",
-          "localizedDescription": "正式版 · GitHub v3.3.0\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.3.0\n\n# HGhubX v3.3.0\n\n本次更新把手机播放手势、视频源管理和设置界面整理到一起，并修复横屏错切、桌面切集及安卓返回问题。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **手机播放手势（#358）**：双击画面左侧／右侧后退／前进 10 秒，双击中间暂停／播放。长按后左右滑动调节 1.5 至 3 倍速；滑入画面上方区域后松手即可锁定，松手前滑出则取消待锁定。顶部半透明倍速提示适配横竖屏，点按已锁定的倍速提示即可解锁。\n2. **播放控件闲置后先淡化、再隐藏（#353）**：在「设置 → 播放」可调整淡化透明度，全屏和非全屏均可使用。手机首页播放时，底栏与播放控件一起淡化和隐藏，轻点画面恢复；OLED 防烧屏仍保留静止待机时的暗屏保护。\n3. **视频源置顶、备注、分组和检测（#348）**：在「设置 → 视频源与连接 → 视频源」可置顶常用源、编辑备注或分组，也可以一键检测已安装的源并查看最近结果。\n4. **分类预览和横向视频卡片（#349、#356）**：预览数量和「更多」去向随视频源配置，保留既有分类布局与帖子入口。横向卡片补回播放量并区分连载与完结；帖子列表移除与图文无关的分栏和重复的小标题。\n5. **设置整理与反馈入口（#352、#359、#360）**：设置按用途重新分组，「启动时打开的页面」归入「通用」。统一设置弹窗、搜索栏和常用操作样式；首页「导入视频源」和「关于 HGhubX」可加入 TG 反馈群，导入页另提供项目 GitHub Issues 入口。\n\n## 修复\n1. **横屏或进出全屏时误切到其他视频（#270、#337、#350）**：手动切换全屏或旋转屏幕后继续播放当前视频，不跳到列表中的其他条目。\n2. **桌面切集与切换视频混淆（#361）**：开启「上下划切集」时，底栏按钮、右侧箭头、方向键和滚轮按实际选集顺序切换；选集尚未取得时留在当前视频，不跳到下一部。\n3. **安卓子页的系统返回误退到桌面（#361）**：系统重建应用窗口后，从设置等子页使用系统左缘滑动或三键返回，回到上一层而不是直接退到桌面。\n4. **自定义镜像输入错误与更新弹窗排版（#360）**：错误地址在输入框下方提示；更新弹窗按标题、段落和列表展示发布说明。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003000`。从标准版 `v3.2.1` 使用同签名的标准版包直接覆盖升级，原有视频源、收藏、观看记录和设置保留；不需要先卸载。\n- iOS 的 IPA 需自行重签后侧载；HarmonyOS 的 HAP 未签名，需自行签名后安装。Android TV 独立发布，TV APK 不在本次标准版安装包中。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp，以及问题反馈者 `enjue`、`fanwenwow-wow`、`leeikaros`、`SuperBlackWednesday`。\n\n## 验证\n- [整合预览标准版 CI #46508163493](https://github.com/zxsos/HGhubX/actions/runs/46508163493)：前端构建、Rust、浏览器冒烟及两组播放回归通过。\n- [桌面定向播放回归 #46507925809](https://github.com/zxsos/HGhubX/actions/runs/46507925809)：现有场景 1 项通过、0 项失败，覆盖开启切集时滚轮切集及关闭后底栏切换视频。\n- [整合预览打包 #46512004244](https://github.com/zxsos/HGhubX/actions/runs/46512004244)：Windows、macOS、Linux、Android、iOS 与 HarmonyOS 六个平台均构建通过。预览版 DEB 和三星手机 arm64 APK 已覆盖安装并校验。\n- [安卓修复预览打包 #46508145220](https://github.com/zxsos/HGhubX/actions/runs/46508145220)：Android 15 模拟器在冷启动及系统重建窗口后，真实左缘滑动和三键返回四组均通过。Android 12 用于复现旧版问题，未用于修正版复测。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.0/HGhubX_3.3.0_ios.ipa",
-          "size": 5341310,
-          "sha256": "599df37a0badb31ae0398d97dafe543e3270047deeed0b430146320b3cef343a",
-          "minOSVersion": "15.0"
         }
       ],
       "appPermissions": {
@@ -597,6 +597,26 @@
       "iconURL": "https://raw.githubusercontent.com/liuliuya2333/LiLite/v1.0.18/Resources/Brand/icon.png",
       "tintColor": "3F8DF5",
       "versions": [
+        {
+          "version": "1.0.68",
+          "buildVersion": "93",
+          "date": "2026-12-08T01:49:12Z",
+          "localizedDescription": "正式版 · GitHub v1.0.68\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.68\n\n### 新功能\n\n- 动态页标签布局重做：\n  - 手机上顶部只留「全部 / 投稿 / 番剧 / 专栏」一行和发动态按钮。\n  - UP 主头像栏是列表的第一行，随列表滚走；正在直播的排前面，有更新的带小点。\n  - 点 UP 主进入「某某的动态」页，页内头像栏可以直接换别的 UP 主。\n  - iPad 和展开的 Duo 默认用左侧栏。\n- 「N 人正在看」回来了：显示在视频页数据行末尾、全屏标题后面和竖屏视频返回键旁边，每 15 秒更新一次。竖屏视频标题下多一行播放量，点它和点标题一样打开简介。\n- 多 P 视频的选集右边加了「共 N P ›」：点开用两列列出全部分 P，停在正在播的那一 P，点哪个切哪个。\n- UP 主投稿列表：在这位 UP 的「播放全部」里看过时，「播放全部」旁边会出现「定位至上次观看」，滚到上次看的视频并短暂标亮。\n- 评论的长按菜单和 ⋮ 菜单里直接加了「在本机屏蔽此用户」，不用再进「举报评论」翻到底。\n\n### 改进\n\n- 动态详情的点赞列表照官方重做：头像、等级、签名，右边按关系显示「关注 / 回关 / 已关注 / 已互粉」。\n- 直播间全屏时，侧边的聊天等面板点旁边画面就能收起，✕ 也更好点了。\n\n### 修复\n\n- 默认画面尺寸设成 16:9、4:3 或拉伸时，竖屏视频不再被压成横条，按原比例显示。\n- 关掉「听视频」面板后声音会停下，视频从听到的位置接着播。\n- 竖屏刷视频时开着「后台继续播放」，离开 App 不再停播。\n- 后台继续播放回到 App 时，画面不再停在旧的一帧一秒多才跳。\n- 竖屏视频横过手机不再自动进全屏。\n- 从搜索结果打开视频后侧划返回，有时整个搜索被滑走、再点搜索框又跳回视频。\n- 动态页 UP 主头像栏只能加载第一页。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.68/LiLite-1.0.68-unsigned.ipa",
+          "size": 37140992,
+          "sha256": "d2ae250851c16a633405ff2ac8598287c3181aca02773a8f88451e70ace62904",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.67",
+          "buildVersion": "92",
+          "date": "2026-12-07T09:32:50Z",
+          "localizedDescription": "正式版 · GitHub v1.0.67\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.67\n\n### 新功能\n\n- 接力（Handoff）：在 iPhone 上看的视频、番剧、竖屏视频或直播间，可以在 iPad 等另一台设备上从程序坞接着打开，视频从同一进度继续。另一台设备没装轻哩时会打开 bilibili.com 的同一页面。两台设备上的轻哩需要用同一个签名团队签名，接力才能互通。\n- 竖屏视频：点标题会打开简介，有完整标题、播放数、弹幕数、发布日期、BV 号和简介，下面接着是评论，视频照常播放。iPad 上仍是原地展开标题。\n- 设置 › 详情与播放控制 里加了两个开关：\n  - 「离开视频页时恢复亮度」：默认打开，和以前一样。关掉后，在画面上滑动调的亮度离开视频页后保持不变。\n  - 「界面保持竖屏」：默认关闭，只在手机上有。打开后侧躺时首页等页面不跟着转，全屏播放照常横过来。\n\n### 改进\n\n- 合集面板：正在播放的多 P 视频会把分 P 铺成网格，当前这一 P 高亮并滚到中间。标题里本来就带 P 号的，不再显示成「P1 【P1】…」。\n- 听视频：从视频切到听视频几乎立刻出声，从视频当前的位置接着播。\n- 顶栏渐变模糊：参照系统导航栏的柔和边缘重做。浅色下不再像盖了一层灰，深色下不再发黑。\n\n### 修复\n\n- 投币不再弹「非法访问」。投币需要账号完成过「我的 › 移动端授权」，没授权时会提示先去授权。\n- 非全屏播放时，选了字幕却不显示。\n- 扫一扫：扫电视、平板或第三方客户端的登录二维码后卡住，不跳确认页。\n- 换过应用图标后，再选「默认」换不回来。\n- UP 主空间：标签条固定在顶栏下时，顶栏和「主页 / 动态 / 投稿」之间不再夹着一道模糊横条。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.67/LiLite-1.0.67-unsigned.ipa",
+          "size": 37003036,
+          "sha256": "8c4a676a2f1eee1255daa54f9513c4c336cbf7de2b0c1a164427dd76238ec323",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.66",
           "buildVersion": "91",
@@ -675,26 +695,6 @@
           "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.59/LiLite-1.0.59-unsigned.ipa",
           "size": 35289116,
           "sha256": "301cb0c58667d58cdc250fcdcceb9e02c55ea8593885c28f2d961646796dbf75",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.58",
-          "buildVersion": "83",
-          "date": "2026-12-03T05:41:06Z",
-          "localizedDescription": "正式版 · GitHub v1.0.58\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.58\n\n### 评论\n\n- 发表评论时显示平台返回的审核提示。平台要求验证且尚未签发评论编号时，编辑器会保留草稿。\n- 检查主评论时先在游客最新评论首页核对评论编号，再查直达入口。现在能区分游客在列表找到、仅能直达、作者能读到和查询受限。楼中楼按页核对回复编号。\n- 部分评论仍可能出现作者可见、游客未找到。本版改进了状态判断和提示，该现象的原因仍在排查。\n\n### 推荐、动态和播放\n\n- 首页刷新后，第二批新推荐加载完成才会在旧推荐前显示「换一批」。可在「推荐设置」关闭「显示换一批按钮」。\n- 动态页顶栏在滑动中收起或展开时，卡片保持跟手，减少反向跳动。\n- 横屏播放时切到其他应用，再回到轻哩会等一秒后读取当前设备方向，减少意外退出全屏。\n\n快速从桌面返回横屏播放时，真机复测中偶尔出现短暂的横屏占位画面，随后视频恢复。另有锁屏约一分钟后持续黑屏的反馈，仍在排查。\n\n附件为未签名 IPA，需自行签名安装。AltStore Classic 和 SideStore 可使用同一 Release 的 LiLite-source.json 订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.58/LiLite-1.0.58-unsigned.ipa",
-          "size": 35253874,
-          "sha256": "a68979b5526ff8ad05fe9245aeaafb72632e61f442f784c919a571fe3df940c8",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.57",
-          "buildVersion": "82",
-          "date": "2026-12-02T23:57:29Z",
-          "localizedDescription": "正式版 · GitHub v1.0.57\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.57\n\n### MPV 播放 HDR 和杜比视界\n\n- 在 iPhone 或 iPad 上选择 MPV 后，支持硬解的 HDR 和杜比视界视频可直接由 MPV 播放。画面保留 10 位色深和逐帧杜比视界元数据，系统根据屏幕能力显示。\n- 切换画质时保留播放进度、倍速和静音状态。遇到不兼容的视频输出时，自动尝试 AVPlayer。\n- 修复杜比视界截图偏紫，改善 4K HDR 录制 GIF 的流畅度。截图和 GIF 以 SDR 色彩保存。\n\n已在 iPhone 15 Pro Max 上用 HDR10、杜比视界 Profile 5 和 4K Profile 8.4 样片验证播放，检查了画中画、跳转和截图。B 站测试账号此次最高获得 1080p，在线会员 HDR 片源仍待验证。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.57/LiLite-1.0.57-unsigned.ipa",
-          "size": 35248305,
-          "sha256": "748b362f770c97299b28d3bf30f40abb101b82c69b9c8bbd7e863b84511caed3",
           "minOSVersion": "17.0"
         }
       ],
