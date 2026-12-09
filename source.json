@@ -490,6 +490,16 @@
       "tintColor": "FF9500",
       "versions": [
         {
+          "version": "3.7.0",
+          "buildVersion": "3.7.0",
+          "date": "2026-12-08T18:58:15Z",
+          "localizedDescription": "正式版 · GitHub v3.7.0\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.7.0\n\n# HGhubX v3.7.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增 `hghubx://import` 深链导入预览卡片、统一流级媒体解密管线 `PlayInfo.decrypt`、HTTP 源按需人机验证与分源 Cookie 导入、跨平台深链导入与标签页/作者目录服务端排序，并完成覆盖前端合成、播放管线、本地媒体代理、QuickJS 运行时与多端原生壳的全栈降温降耗与性能优化，同时集中修复 Linux 桌面深链丢参数与 Wayland 窗口切前、Android 12 进设置闪退、Android 9/10 应用内更新签名校验、HarmonyOS 与桌面端浏览器模式验证窗及鸿蒙发布编译问题（Android TV 独立版同步发布 `tv-v3.7.0`）。\n\n## 新增与优化\n1. **`hghubx://import` 深链导入预览卡片与单次拉取暂存（#613）**：通过深链导入视频源时，桌面端居中弹窗、移动端底部抽屉先静默拉取并完成静态清单校验与 Ed25519 验签（不执行插件初始化脚本），清晰呈现源名、版本、已装/可升级状态、作者、签名指纹、能力标签、访问域名与原始链接；多源分享包支持勾选筛选与「仅选新增与更新」，确认导入直接复用内存暂存包，避免重复请求远端地址。\n2. **统一流级声明式媒体解密管线 `PlayInfo.decrypt`（#615）**：统一支持 `hls-key`（单条或多条目/通配 `#EXT-X-KEY` 内存作用域注入与覆写）、`mp4-cenc`（覆盖 `cenc`/`cens`/`cbc1`/`cbcs` 四种方案、多轨道多 KID、任意位置拖动对齐与 HLS-fMP4 跨段共享）以及 `bytes`（`strip-prefix`/`magic-scan`/`png-chunk`/解压/`xor`/`rc4`/`aes` 多步组合，全流 `xor`/`aes-ctr` 支持原生 HTTP `Range` 随机访问）；无解密流走零锁快路径，不影响既有直链与流式转发性能。\n3. **HTTP 源按需人机验证与分源「站点验证与 Cookie」管理（#617）**：普通 `network.mode: \"http\"` 源发起授权同源请求并命中 Cloudflare 等验证拦截时，自动调起六端隔离验证窗完成过检，并将同源 Cookie 与真实 `User-Agent` 回写复用于后续原生请求（严格 TLS 指纹下自动切用浏览器快路径租约）；「设置 → 视频源」单源菜单新增「站点验证与 Cookie」入口，支持主动验证与导入/清空本源 Cookie（仅本地隔离持久化，不随分享短链或局域网互传导出）。\n4. **标签页与作者目录支持视频源服务端排序（#598）**：当视频源声明顶层 `catalog.sorts` 或 `catalog.authorSorts` 时，标签页与作者目录右上角排序菜单直接展示源声明选项并按所选排序键请求服务端列表，保留服务端原始排序顺序；未声明时完全沿用既有行为。\n5. **全栈降温降耗与后台静默节能（#600、#601、#602、#608）**：\n   - 前端与播放：全平台移除视频上方与悬浮控件的 `backdrop-filter` 帧缓冲回读，恢复 Windows WebView2 硬件覆盖层直出，将 MD3 圆形加载与高频动效改为纯 GPU 合成器动画，在页面被遮盖、隐藏或休眠时暂停全部无限动画与无关订阅；标准版启用 `hls.js` 独立 Web Worker 离主线程解封装，代理分片与 `206` 范围响应统一 `no-store` 不再重复写盘，收紧播放期轮询频率、暂停即中止在途预读、续播跳过前两片盲拉，并降低「画面增强」着色器与「平衡音量」闲置开销。\n   - 原生壳与后台：iOS 与 macOS 主 `WKWebView` 首帧后恢复不透明合成，macOS 启用自动显卡切换，Linux 核显提权 VA-API 并在 Optimus 双显卡拓扑隔离空闲独显唤醒，Windows 最小化时降低 WebView2 渲染与内存开销且不中断后台音频；Android 与 HarmonyOS 退后台无后台播放时暂停 JS 定时器，移动端与桌面端隐藏浏览器取页 WebView 补齐 LRU 上限与空闲/退后台自动休眠。\n   - Rust 后台核心：修复局域网 UDP 发现套接字异常时的单核空转并缓存网卡枚举，恢复 QuickJS `host.storage.set()` 防抖落盘与按需 GC，收敛调试与播放日志写盘并优化 APK 流式落盘缓冲。\n6. **全链路渲染、媒体代理与 Rust 运行时性能升级（#603、#604、#605、#606、#607）**：\n   - CSS 与 React 主线程：保持单一主样式表并引入现代/旧版双轨分层打包（现代浏览器主样式体积缩减 27.1% 且消除旧版权重垫片），合并视口与动态取色变量写回；优化虚拟网格、收藏页空闲分批水合、设置分组按需挂载、主标签页 DOM 同步切换与手势节流，消除滚动与切换重排卡顿。\n   - 媒体与 Rust 热点：图片代理升级 16 并发 LIFO 调度优先加载当前可视区封面，大体积解壳/解密与拷贝卸载至阻塞线程池并加速 AES/XOR 批处理；QuickJS 热池扩容至 6 路并采用「先回复后回收」策略，统一单飞 SWR 代理快照缓存，优化 release 热点依赖编译级别。\n   - 原生桥接：异步化 Android 触感反馈、缓存清理、媒体会话更新与鸿蒙封面解码，消除 `mediaSession` 播放期同步视频帧回读，批量合并前端常规诊断日志 IPC。\n7. **精简 CI 预览工作流（#610）**：移除不再维护的 `Test Preview` 与 `Sync Test Branch` 工作流，后续测试打包统一经 `Release` / `TV Release` 手动构建输出 Actions 产物。\n\n## 修复\n1. **Linux 桌面点击 `hghubx://` 一键导入无弹窗且窗口不切回前台（#616）**：此前 `.deb`/`.rpm` 打包的 `/usr/share/applications/HGhubX.desktop` 缺少 `%U`，导致 Chrome / Snap / Flatpak 经 `xdg-desktop-portal` `OpenURI`（或文件管理器「打开方式」）启动时丢弃 `hghubx://` 深链与 `.json`/`.hgsrc` 参数，且单实例 D-Bus 转发丢失 Wayland `XDG_ACTIVATION_TOKEN` -> 为 `.deb`/`.rpm` 接入带 `Exec={{exec}} %U` 与 `StartupNotify=true` 的自托管桌面模板，并在 Linux 单实例转发时透传激活令牌，点选外部深链或文件后窗口自动切回前台并弹出导入界面。\n2. **iOS 与 HarmonyOS 点击 `hghubx://import` 深链无法唤起导入，以及 Android 深链偶发漏单（#599）**：此前 iOS 与 HarmonyOS 未完整接通 `hghubx://` 冷/热启动投递，Android 慢冷启动易丢单 -> 打通 iOS、HarmonyOS 与桌面共享深链投递通道，补齐鸿蒙 `hghubx://import` 协议注册，并将 Android 标准版/TV 改为原子 `takeDeepLink()` 主动拉取消费，忽略历史任务复放。\n3. **Android 12 打开「设置」闪退与 `wry` 多线程拦截竞争（#597）**：此前 `v3.6.5` 开启 CSS 分包导致打开设置页同步插入多份样式表触发部分 Android 12 机型闪退，且 `wry` 生成的 `RustWebViewClient.kt` 在多线程并发拦截时无锁写入 `LinkedHashMap` -> 恢复单一主样式表打包，并在 Android 构建期加固 `RustWebViewClient.kt` 为线程安全 `ConcurrentHashMap` 与 `@Volatile` 字段。\n4. **Android 9 / 10 应用内更新校验失败报「未能打开系统安装界面」（#611）**：此前 API 28–29 读取未安装 APK 仅传 `GET_SIGNING_CERTIFICATES` 导致签名读空 -> 组合传参并回退 `GET_SIGNATURES` 收集证书，保持同包名、同签名、禁降级校验；同时加固系统安装器筛选与多候选顺延，并补充脱敏安装诊断记录。\n5. **HarmonyOS 浏览器模式人机验证关闭后全屏卡死（#609）**：此前隐藏常驻 `CustomDialog` 在 `updateCustomDialog` 切回隐藏时遗漏 `isModal` 导致残留全屏透明模态蒙层拦截触控与返回 -> 改为离屏 `BuilderNode` 托管 `ArkWeb`，仅交互验证时按需挂载单层遮罩模态弹窗并在离开或关闭时彻底释放，补齐 0ms 防裸 HTML 闪现遮罩。\n6. **浏览器模式验证窗闪烁误关、桌面端沉入主窗后方与并发排队提前超时（#612）**：此前挑战过渡空白帧易触发验证窗误关、桌面端验证窗易沉入主窗后方或误点遮罩取消，且高并发排队易提前报 `SRC_TIMEOUT` -> 收紧关闭门控并识别挑战重试导航，桌面端将验证窗挂接主窗并禁用误点遮罩取消，活跃人机验证期自动顺延 QuickJS 排队等待。\n7. **HarmonyOS 发布构建因上游传递依赖漂移编译失败（#595）**：此前 crates.io 上游更新导致引入双份 `ohos-udmf-sys` 触发 `v3.6.5` 漏出鸿蒙 `.hap` -> 在构建补丁中精确锁定全套传递 `ohos-*-sys` 与 `ohos-*-binding` 版本，恢复鸿蒙产物稳定产出。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007000`），可从 `v3.6.x`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- `main` 合入全部 PR（含 #615、#616、#617）后全量推送检查：[标准版 CI #48127255749](https://github.com/zxsos/HGhubX/actions/runs/48127255749)、[TV CI #48127255655](https://github.com/zxsos/HGhubX/actions/runs/48127255655) 与 [Publish i18n Packs #48127255506](https://github.com/zxsos/HGhubX/actions/runs/48127255506) 全部通过（含 Rust check/clippy/test、前端构建、4 组 Browser smoke、核心与扩展 Playback 与 TV 验收）。\n- Linux `.deb`/`.rpm` 实编抽包核验：[Release (linux) #48121020968](https://github.com/zxsos/HGhubX/actions/runs/48121020968) 通过，已校验双包内 `HGhubX.desktop` 含 `Exec=hghubx %U` 与 `StartupNotify=true`。\n- 阶段主线全量校验记录：[标准版 CI #48110095548](https://github.com/zxsos/HGhubX/actions/runs/48110095548)、[TV CI #48110095451](https://github.com/zxsos/HGhubX/actions/runs/48110095451)、[主线 CI #48104471598](https://github.com/zxsos/HGhubX/actions/runs/48104471598) 与 [TV CI #48104471441](https://github.com/zxsos/HGhubX/actions/runs/48104471441) 全部通过。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
+          "size": 6956906,
+          "sha256": "dff036e8c759609fdb57ea72bf249aae618cfd1220db5f8dafe3d6b2da1289b3",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.6.5",
           "buildVersion": "3.6.5",
           "date": "2026-12-08T15:55:19Z",
@@ -568,16 +578,6 @@
           "size": 6253778,
           "sha256": "47004e54277fcc612d0d379681c1d2c7628506f6800ee33101377a0bc57a7f3c",
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.5.5",
-          "buildVersion": "3.5.5",
-          "date": "2026-12-06T14:33:25Z",
-          "localizedDescription": "正式版 · GitHub v3.5.5\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.5.5\n\n# HGhubX v3.5.5\n\n本版带来三端原生媒体控制中心与后台播放（Android / iOS 锁屏与灵动岛 / HarmonyOS AVSession）、Android 自动画中画与 Material You 动态取色、视频源短链分享与多选打包、源声明频道列表服务端排序、移动端丝滑手势切剧重构，以及精装 Windows NSIS 安装向导与 Retina macOS DMG 安装界面；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.1`）。\n\n## 新增与优化\n1. **三端原生媒体控制中心与后台音频播放（#491、#493、#494、#499、#504、#505、#507）**：Android 接入原生 `MediaSession` 播放通知卡片、后台播放服务与锁屏播控并修复重复申请 `AudioFocus`；iOS 接入 `AVAudioSession` 后台播放及锁屏/灵动岛媒体同步且静音不打断其他应用音频；HarmonyOS 接入原生 `AVSession` 播控卡片与后台播放。\n2. **Android 原生自动画中画（#495、#509）**：播放中返回桌面自动进入原生画中画小窗（默认开启），保持手势过渡与切回主界面时的播放状态连贯。\n3. **Android 原生 Material You 动态取色与系统栏主题同步（#490、#503）**：Android 12+ 自动跟随壁纸莫奈取色并同步状态栏/导航栏明暗主题，在深色模式下保持首页导航与播放器强调色清晰可读。\n4. **视频源短链分享、多选打包与体积上限提升（#496、#502、#510）**：以有时效的短链（`shz.al` 主传 + 多宿主回退）取代冗长口令，支持在「视频源」中多选批量打包分享与扫码/粘贴一键导入；单源体积上限提至 2 MiB，分享/导入上限提至 20 MiB。\n5. **视频源声明频道列表服务端排序（#506）**：源可在 `manifest.catalog.sorts` 声明列表排序选项，标准版频道页右上角漏斗菜单直接展示声明选项并通过独立可选 `order` 参数透传，与频道内二级 Tab（`sort`）互不冲突；未声明的源保持原有本地指标排序。\n6. **精装 Windows NSIS 安装向导与 macOS Retina DMG 界面（#513、#514）**：Windows 安装包升级为 2× HiDPI 品牌侧栏与纯白无缝顶栏、简中/繁中/英文自动匹配现代字体（`Microsoft YaHei UI` / `Microsoft JhengHei UI` / `Segoe UI`）及跟随系统深/浅色标题栏；macOS DMG 配备定制 Retina 背景图与图标布局。\n\n## 修复\n1. **移动端播放流手势切剧卡顿与停滞（#498）**：移动端播放流原生 `scroll-snap` 偶发吞滑或停滞 -> 改为确定性跟手拖动与 `rAF` 切页动画，提升上下划切剧流畅度。\n2. **直链视频时长未同步与本地回环代理整段缓冲（#492）**：部分 MP4/直链播放进度时长不同步且大文件缓冲慢 -> 实时同步动态视频时长，本地回环代理改为流式直传。\n3. **作者主页与标签结果页头部计数与失败态（#501）**：大目录源标签页头部显示总计与实际已加载数口径不一致且失败态误显计数 -> 统一改为已加载数口径、保留帖子源帖子计数，并显式区分「加载中」与「加载失败」。\n4. **频道标签胶囊横滑渐隐与旧版 WebView 兼容（#489）**：频道标签条滚至端头残留遮罩或桌面端缺少横滚交互 -> 按实时滚动位置切换左右渐隐、为桌面端补充滚轮横滚与步进按钮，并补齐旧版 WebView 兼容守卫。\n5. **移动端弹层安全区与视频源列表顶部裁切（#512）**：部分底部/侧边弹层贴边及视频源列表顶部环被裁切 -> 收紧弹层安全区内边距并补足视频源列表顶部留白。\n\n## 安装与兼容提示\n- Windows 提供全新精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005005`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.1`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- [标准版 CI #47659872510](https://github.com/zxsos/HGhubX/actions/runs/47659872510)（`Frontend build`、`Rust check and test`、`Browser smoke 1/4–4/4`、`Playback core/extended`）、[Publish i18n Packs #47658227174](https://github.com/zxsos/HGhubX/actions/runs/47658227174) 与 [Windows NSIS 实编验证 #47659220315](https://github.com/zxsos/HGhubX/actions/runs/47659220315) 全量通过。",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.5/HGhubX_3.5.5_ios.ipa",
-          "size": 6202419,
-          "sha256": "13e56f217bfa6b18ac17a50970b555576ffb0f279d2cd8fd137e0b76399d85ce",
-          "minOSVersion": "15.0"
         }
       ],
       "appPermissions": {
@@ -597,6 +597,16 @@
       "iconURL": "https://raw.githubusercontent.com/liuliuya2333/LiLite/v1.0.18/Resources/Brand/icon.png",
       "tintColor": "3F8DF5",
       "versions": [
+        {
+          "version": "1.0.69",
+          "buildVersion": "94",
+          "date": "2026-12-09T05:42:10Z",
+          "localizedDescription": "正式版 · GitHub v1.0.69\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.69\n\n### 新功能\n\n- 画中画小窗显示字幕：选了人工 / AI 字幕（含双语和导入的字幕）后，mpv 和系统播放器两个内核的小窗里都会跟着显示，切字幕、拖动、倍速都同步。\n- 杜比全景声：mpv 内核自己解 E-AC-3 / AC-3 音轨，不再悄悄换成系统播放器。连着蓝牙耳机时按 5.1 多声道输出，AirPods 等耳机可以打开空间音频（还没在 AirPods 上实测，欢迎反馈）；用扬声器时照旧混成立体声，并做了归一化，不再爆音。系统播放器只给多声道音轨开空间音频，普通立体声不再被空间化。\n- 竖屏刷视频：\n  - 新增「竖屏播完自动翻页」开关。\n  - 新增「单双击」设置：默认单击暂停、双击点赞；也可以改成双击暂停、单击进入沉浸（清屏）。在竖屏右上角 ⋯ 菜单和播放设置里都能改。\n  - 评论区会记住看到的楼层，关掉再打开还在原处。\n- 竖屏视频点标题打开的面板照官方客户端重做：\n  - 「简介 / 评论」两个标签，可点也可横滑。\n  - 简介里有标题、播放 / 弹幕 / 日期 / BV 号和合集入口，下面是两列相关视频，点一个就在竖屏里接着播。\n  - 面板默认占屏幕约三分之二，右上角按钮展开或收起，下滑关闭。\n  - iPad 和折叠屏内屏上放在右侧栏。\n\n### 改进\n\n- 动态页：\n  - 手机头像栏里的直播收进一格，点一下展开或收起。\n  - 有更新的 UP 主排在前面。\n  - 点 UP 主在原地筛选，不再推出新页面。\n- 首页顶栏：搜索放进底栏后，频道上移到头像旁那一行；消息放进底栏后不再显示铃铛。\n- 视频页：从评论打开的楼中楼往上滑时，暂停的播放器会跟着折起来。\n- 评论里楼中楼预览的名字和「共 N 条回复」不再用主题色：名字灰色，年度大会员粉色，和楼主名字一致。\n- 弹幕设置等滑块拖动时跟手不掉帧。\n- 听视频时 App 不再每 8 秒整体重算一次，旧的收听进度会自动迁移。\n\n### 修复\n\n- 画中画：\n  - 竖屏视频进小窗不再灰屏。\n  - mpv 内核横屏视频进小窗时画面不再卡一下。\n  - mpv 内核从小窗回到 App 时不再卡死、被系统关掉。\n  - mpv 内核在小窗里播完、自动连播下一个时，小窗接着放新视频；不再变黑、显示成直播，回到 App 后小窗也不再一直浮着。\n- mpv 内核播 4K 等高负载视频、开高倍速时，从画中画或后台回到 App 不再只有声音、画面一直黑着。\n- 后台连播下一个视频时不再报 audio output initialization failed、没有声音。定时关闭恰好在换视频时到点，也会停下来。\n- iPad、折叠屏内屏上，应用内小窗点还原后不再自己缩回去。\n- 「外观」选浅色时，竖屏、视频页播放器、直播间等黑底页面的状态栏改为白字，不再看不清。\n- 顶栏渐变模糊停在顶部时，不再糊住第一排卡片的上沿。\n- iPad 切回首页时，首页标签不再先跑到顶栏旁边、又掉到下一行。\n- 展开的 Duo 横过来时，视频页下方不再留出一大块空白。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.69/LiLite-1.0.69-unsigned.ipa",
+          "size": 37302136,
+          "sha256": "e8014da1d02f3673f5002d58f5246b4b0cd710e905de827ee841bb992e22b42c",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.68",
           "buildVersion": "93",
@@ -685,16 +695,6 @@
           "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.60/LiLite-1.0.60-unsigned.ipa",
           "size": 35311561,
           "sha256": "94f3906aff5ff996d3422706941a82c88c3e0bea261086e2ff4456c627e325f5",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.59",
-          "buildVersion": "84",
-          "date": "2026-12-03T18:09:05Z",
-          "localizedDescription": "正式版 · GitHub v1.0.59\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.59\n\n### 评论\n\n- 修复评论发出后只有自己能看到、游客看不到的问题。原因是读取评论、发表评论和设备激活用的客户端身份不一致，现在统一成同一个身份，评论也从所在页面发出。\n- 评论可见性检查只给出明确结果：游客能看到、仅自己可见，或没找到这条评论。\n\n### 竖屏视频\n\n- 打开评论区时视频继续播放，不再暂停。\n- 展开和收起评论区时，视频和评论区一起移动。\n- iPad 和 iPhone Duo 展开时，评论区显示在右侧栏，楼中楼在栏内展开。右侧评论栏不再被竖向标签栏挡住，右边不再空出一条。\n- iPhone Duo 外屏打开评论后展开，评论转到右侧栏，视频停在原来那一页；外屏进入竖屏视频再展开，不再出现空白侧栏和底栏。\n- 从推荐页进入竖屏视频时，已关注的 UP 主不再显示「+关注」。\n- 上下滑动切换视频时不再有触感反馈。\n\n### 首页、动态和播放\n\n- iPad 启动时，首页顶栏不再在顶部标签栏旁边和下一行之间来回跳动。\n- 优化 iPad 动态瀑布流的上下滚动性能。动态页顶栏不再随滚动自动收起，修复顶栏高度来回抽动。\n- 锁屏或切到后台一会儿再回来，系统播放器不再黑屏一直加载。\n- 应用内小窗可以用双指缩放大小，松手后记住。\n- 投币成功、已投过币和已完成三连改为轻提示，不再弹出需要关闭的对话框。\n- iOS 26 起，「点我发弹幕」和关注按钮使用液态玻璃。直播页分区改为胶囊标签。\n\n### 设备和系统\n\n- iOS 27 进入设置、关注列表等带搜索框的页面时，搜索框不再先丢失玻璃样式再恢复。\n- 选择缓存和图片保存文件夹改由系统直接弹出文件选择器，自签安装点「打开」也能选中文件夹。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.59/LiLite-1.0.59-unsigned.ipa",
-          "size": 35289116,
-          "sha256": "301cb0c58667d58cdc250fcdcceb9e02c55ea8593885c28f2d961646796dbf75",
           "minOSVersion": "17.0"
         }
       ],
