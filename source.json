@@ -252,6 +252,16 @@
       "tintColor": "FB7299",
       "versions": [
         {
+          "version": "1.3.8",
+          "buildVersion": "26",
+          "date": "2026-12-12T12:45:07Z",
+          "localizedDescription": "正式版 · GitHub v1.3.8\nhttps://github.com/Fab1e2000/NeoBili/releases/tag/v1.3.8\n\n## 界面质感与视觉统一\n\n- 视频详情顶栏的样式升级为悬浮液态玻璃胶囊并接入原生顶部渐进模糊边缘，将「热门／最新」评论排序入口整合进顶部分段菜单；播放器菜单按钮改用原生透明玻璃菜单并收紧控件间距。\n- 统一全应用的排版边距、连续圆角、弹窗材质与关闭栏规范；重构功能图标词典与自绘操作图标，支持随系统动态字号自动缩放，并为关键操作补齐分级系统触感反馈。\n- 移除推荐页与视频详情页的灰色加载骨架块，简介区改为留白等待就绪后整体柔和淡入；统一 UP 主个人主页顶栏背景与滚动衔接，对齐收藏夹列表的短距离下拉刷新与淡入淡出动效。\n\n## 缩放转场与播放连续性\n\n- 视频页改用原生导航容器原地缩放进出，支持从视频区左缘侧滑返回；点开卡片即复用封面与已有信息无缝预览，页内切换视频或分 P 时平滑过渡画幅，旋转进出全屏保持画面连续不断流。\n- 主页面右上角圆形玻璃头像升级为原地缩放展开全屏「我的」页面，离线缓存、收藏、历史、稍后再看与系统设置改为页面内左右推入导航。\n\n## 评论、沉浸看图与关注同步\n\n- 关注胶囊升级为液态玻璃样式：已关注状态点击弹出菜单二次确认取关，防止误触，并在同一登录会话内实时同步视频详情页、UP 主空间与直播间的关注状态。\n- 重构评论区与竖屏弹幕输入交互：评论底栏改为紧凑胶囊，获得焦点时展开工具排，滑动列表即可收起键盘；统一中文与表情混排的行高与光学中心，拉齐评论底栏日期属地与操作按钮的字色、字重及像素对齐。\n- 升级全屏沉浸看图体验：点击动态或评论配图原地缩放进出，条漫与长截图自动直接加载清晰原图并顶对齐阅读（停在顶部可下拉退回），新增右下角一键保存原图／动图到系统相册及长按保存、复制、分享菜单。\n\n## 流畅度与问题修复\n\n- 优化冷启动、图片管线、播放弹幕、评论排版与长列表滚动的整体性能。\n- 修复退出视频页后偶发后台继续播放音频、首帧播放状态不同步、动态点赞后卡片高度跳动、退出搜索框时列表下沉跳变、关注页顶部空白及离线视频快速重入布局卡死等问题。\n- 新增保存图片到系统相册的权限说明，并补齐全部新增界面词条与权限提示的英文翻译。\n\n本次构建号为 26。\n\n## 安装\n\n支持 iOS 26 及以上版本。下载附件 `NeoBili-v1.3.8-unsigned.ipa`，可用同页的 `SHA256SUMS.txt` 校验。通过 SideStore、AltStore 或 Sideloadly 使用自己的 Apple ID 重签安装。\n\nSideStore 可添加[国内源](https://n015.top/neobili/apps.json)或[备用源](https://cdn.jsdelivr.net/gh/Fab1e2000/NeoBili@main/sidestore/apps.json)。\n\n\n**构建信息**：提交 `2d8758e306b77cd2f00c645b8ffc808aef2b9f1b`，由 [Xcode Cloud](https://appstoreconnect.apple.com/teams/2d9bb309-ce66-4d6f-a5e9-1bea4f68843e/apps//ci/builds/a055b8ff-beb2-459f-a875-115525c0bf9b) 构建。",
+          "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.3.8/NeoBili-v1.3.8-unsigned.ipa",
+          "size": 72184327,
+          "sha256": "c48e011ca8e994a65e5aca4fb03ded54d30a968c438ccb0b0384f3b96d22c80a",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.3.7",
           "buildVersion": "25",
           "date": "2026-12-04T07:20:06Z",
@@ -340,23 +350,13 @@
           "size": 59583317,
           "sha256": "b1c5c2e45d744f5549e2274c59521dee2d134898c89804fca311aec7c2b7ec93",
           "minOSVersion": "26.0"
-        },
-        {
-          "version": "1.2.2",
-          "buildVersion": "15",
-          "date": "2026-10-11T19:51:08Z",
-          "localizedDescription": "正式版 · GitHub v1.2.2\nhttps://github.com/Fab1e2000/NeoBili/releases/tag/v1.2.2\n\n## 自定义 BUVID\n\n- 在“设置 → 高级 → 设备编号”填写并保存自己的 BUVID，退出并重新打开 App 后持续使用。\n- 替换原来的系统派生／随机模式选择；留空时使用首次生成后固定保存的随机编号，不随刷新更换。清空自定义值可恢复原随机编号。\n- 不同自定义编号分别保存设备登记、访客编号与票据，账号登录保持不变。\n- 应用不预置任何人的官方设备编号。自定义 BUVID 提供设备身份的选择与排查入口，不保证所有用户的推荐效果都会改变。\n\n- 统一 Debug 与 Release 的国际版 iPhone 请求配置，避免打包时恢复旧参数导致推荐表现回退。\n\n## 视频页优化\n\n- 优化播放器收缩与简介、评论列表的协作，减少滚动时反复改变列表尺寸带来的布局开销。\n- 使用原生拖动与惯性滚动，改进简介／评论切换、顶部回弹及短列表的布局同步。\n- 限制内容区的可见与点击范围，避免隐藏内容侵占播放器控件的触摸区域；统一评论加载占位和已加载列表的顶部空间。\n- 视频和直播在前台播放时保持屏幕常亮，暂停、结束或离开前台时恢复系统自动锁屏。\n- 修正旋转错误回调的线程隔离，避免系统在其他队列返回错误时触发运行时断言。\n- 避免仅打开应用或首页静音预览就抢占其他应用的音频；播放、暂停和关闭时更准确地管理音频会话。\n\n## 稳定性修复\n\n- 改进评论分页、视频详情失败重试，以及切换视频和分 P 后的返回恢复。\n- 修正直播取流、小窗、休眠与弹幕任务在关闭或切换时的状态同步。\n- 图片查看器改进加载失败后的重试、缩放与分享，并限制解码和缓存开销。\n- 改进登录失败后的恢复，以及 App 授权被撤销后的提示；网络失败不直接判定为退出登录。\n- 推荐过滤设置支持解除本机屏蔽的作者。\n\n本次构建号为 15。\n\n## 安装\n\n下载本页的 `NeoBili-v1.2.2-unsigned.ipa`，用自己的证书签名后安装。\n可使用同页 `SHA256SUMS.txt` 校验文件。最低系统要求 iOS 26。\n\n**构建信息**：提交 `903de13`，Xcode 26.6 Build version 17F113，由 [GitHub Actions](https://github.com/Fab1e2000/NeoBili/actions/runs/38169173360) 构建。",
-          "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.2.2/NeoBili-v1.2.2-unsigned.ipa",
-          "size": 59569374,
-          "sha256": "82c6a5d5455985775d992144241db931e9dcf5e287f373126eaa2bae53620cf1",
-          "minOSVersion": "26.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
           "NSLocalNetworkUsageDescription": "用于发现局域网内的投屏设备并将视频投送到电视",
-          "NSPhotoLibraryAddUsageDescription": "保存登录二维码到相册，便于在哔哩哔哩 App 的扫一扫里从相册识别登录。"
+          "NSPhotoLibraryAddUsageDescription": "用于将查看的图片保存到系统相册"
         }
       }
     },
@@ -369,6 +369,16 @@
       "iconURL": "https://raw.githubusercontent.com/Apocalypsor/altstore-apps/main/assets/airsim/icon.png",
       "tintColor": "2F80ED",
       "versions": [
+        {
+          "version": "0.9.10",
+          "buildVersion": "217",
+          "date": "2026-12-12T18:38:06Z",
+          "localizedDescription": "正式版 · GitHub v0.9.10\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.10\n\n# AirSIM 0.9.10\n\niPhone 和 Apple Watch 构建 217，Android Standalone 和 AVF Bridge 构建 156。建议两端配套升级。\n\n## 通话与音频\n\n- VoWLAN 媒体短暂中断时，两端会在有限时间内尝试恢复原通话，避免把音频转接到另一通电话。\n- Android 根据通话端口支持的采样率和声道选择 PCM 格式。改进 Shizuku 录音归属、云端音频缓冲和音频桥初始化失败时的通话控制。\n- 安卓状态页新增 N1–N9 通话流程检测，支持 VoWLAN、VoBLE 和云端。可查看当前和上一通电话、刷新检测、导出流程与诊断日志。修复 Android 10–13 上保存历史可能中断采样的问题。短通话也会保留已观察到的音频收发数据。\n- 本机音量提供自动适配、保留音量、降低音量三种选择。旧的单独静音和本机隔离偏好回到自动适配。最低音量仍可能有声。\n- Standalone 保留默认关闭的虚拟免提实验，最低 Android 13，需要系统支持通话音频重定向。可先在设置里检测支持情况。检测通过仍需双方听测，不能保证所有机型都能独立静音。\n\n## 电话、短信与通知\n\n- Android Standalone 支持按需设为默认电话和短信应用，补充本机通话控制、拨号进度和短信会话功能。默认应用由用户在系统中选择。\n- 改进 iPhone 来电和短信重复提醒、重新配对后延迟到达的加密短信读取，简化 SIM 选择器显示。\n- iPhone 的安卓端下载页新增二维码。安卓手机扫码可打开对应的 Standalone APK 或 GitHub 最新发布页。\n- Android 调试日志改为文件分享，避免长日志导致分享界面闪退。\n\n## 下载与安装\n\n- **AirSIM-Android-Standalone-0.9.10.apk** 适合大多数用户，内置 Agent。\n- **AirSIM-Android-AVF-0.9.10.apk** 供已有 AVF Linux 部署使用。Linux Agent 仍为 v0.4.7。\n- **AirSIM-iOS-0.9.10-build217-unsigned.ipa** 包含 Watch，**AirSIM-iOS-0.9.10-build217-sideload-unsigned.ipa** 不含 Watch。两者均需自行重签。TestFlight 单独通过 Apple 分发。\n- Android 正式版沿用原发布证书。调试包与正式包签名不同，升级前请确认安装渠道，避免卸载导致配对数据丢失。\n- 附件提供 SHA256SUMS.txt、LICENSE、NOTICE 和 THIRD_PARTY_NOTICES.md。本次不更新 MU300 固件或部署 Relay 服务。",
+          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.10/AirSIM-iOS-0.9.10-build217-sideload-unsigned.ipa",
+          "size": 8927487,
+          "sha256": "65d4c87454babbb599d93267efd82563b647acac80de9ab57930052678bb6809",
+          "minOSVersion": "16.3"
+        },
         {
           "version": "0.9.9",
           "buildVersion": "215",
@@ -457,16 +467,6 @@
           "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.8.22/AirSIM-iOS-0.9.8-build169-sideload-unsigned.ipa",
           "size": 7513123,
           "sha256": "ccb4f9332e0186ab733523df4ade5a3a5e47ff62ad3e5843701e15df43a3a74e",
-          "minOSVersion": "16.3"
-        },
-        {
-          "version": "0.9.8",
-          "buildVersion": "162",
-          "date": "2026-11-03T05:04:37Z",
-          "localizedDescription": "正式版 · GitHub v0.9.8.21\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.8.21\n\n# AirSIM Apps v0.9.8.21 — 小组件、TLS 公网配对与通话改进\n\n日期：2026-11-03（Asia/Shanghai）。基于 VoBLE 分支。\nAndroid Standalone／AVF Bridge `0.9.8.21 (126)`；iPhone／Watch／Widget 扩展 `0.9.8 (162)`。\n\n## 新功能\n\n- iPhone 新版开屏动画介绍 U30Air 客户端支持、小组件、TLS 公网配对与未读／未接提醒；减少动态效果和后台状态下停止演示动画。\n- 桌面与锁屏小组件展示设备状态、有效电量、最近通话和短信内容摘要。支持的桌面尺寸可在后台切换设备／连接模式；不强制打开主 App。刷新仍由系统调度，选择模式不等于链路已就绪。\n- 未读短信和未查看的未接来电在底部标签、小组件标题及对应记录中标记。\n- 试验性自建域名 TLS 直连支持首次公网配对及为已有设备配置公网入口；App 内附教程。需自建可入站的 HTTPS／TCP TLS 网关、有效证书及音频端口转发，不自动穿透 NAT，也不新增后台推送。\n- iPhone Duo／不同窗口尺寸布局适配；拨号页固定布局。Live Activity 到期不应被解释成设备离线，回前台恢复状态展示，独立于 PushKit／CallKit。\n\n## 通话与兼容性修复\n\n- 已绑定通话的终态不再依赖临时发现元数据；按 Agent、canonical ID 与 backend ID 校验，防止迟到事件误结束新通话。结束时释放计时、等待音、音频和页面占用；未接通呼出只响一次通用结束提示。\n- 拨号被拒绝时，路由清理后仍向原请求返回错误并保留号码；只有明确的新手动请求才重拨。\n- 同一次拨号意图保持 operation ID，结果不明时兼容设备可只读查询原请求，不自动再次拨号或改走云端重拨。\n- iOS 接入受签名、通话身份和短期租约约束的早期媒体接收协议。接通前仅下行、不提前计时，真实 active 后才进入双向音频。\n- Android 10 的 SIM 订阅监听回退到旧接口，修复后台 Service 启动时的 API 兼容性崩溃；不提高最低版本。\n- Android 上报电量，Agent／Worker 转发有效采样供小组件使用；无采样或过期显示未知。\n- 包含此前合入的 PR #21、#23、#25 及短信兼容修正：首次收件箱追平仅补转近 15 分钟短信，旧短信仅推进游标。\n\n## 安装与边界\n\n- Android APK 使用既有 AirSIM Release 证书。同包名同签名可保留数据覆盖升级；不要为绕过 Debug／第三方签名不一致而卸载。\n- GitHub 的 full／sideload IPA 为 **unsigned**，需用自己的 Apple 开发者身份重新签名。小组件需要主 App 与扩展匹配的 App Group；full 保留 Watch，sideload 不含 Watch。\n- TestFlight 使用独立 production APNs 归档；上传成功、Apple 处理、外测审核及测试者可更新是不同状态。\n- 本次发布 AirSIM 客户端，不发布 U30Air R18 固件、独立 AVF Linux Agent，也不部署 Worker。U30Air 需要兼容的设备端；APK／IPA 不会替用户升级固件或服务端。\n- **U30Air 早期媒体不是正式开放功能。** 临时候选与 iPhone 160 的单次实机试听已由用户确认：运营商语音可听、接通前不计时、结束后界面正常关闭；临时服务随后恢复普通模式。早期媒体转 active 后双向语音仍待验收，不保证所有运营商／拒接均有公告，R18 仍暂停发布。\n- TLS 公网首次配对、双向音频、Watch、多设备切换及长时间网络切换仍需真机回归；纯本地跨端零 Relay 流量不能据此认定已完成端到端验收。\n\n## 验证与发布状态\n\n- Android Standalone 完整测试通过，包括 API 29／30／35 兼容、短信、音频桥、云端、纯本地及构建检查。正式 Standalone／AVF APK 均构建成功，版本 126，证书 SHA-256 为 `cde660af4c3e053615a4967e5188ca29eee084e50958ead1fd5cc80837b0965b`。\n- Worker 77 项测试与语法检查通过；Module Agent `go test ./...` 通过。\n- iOS 更新策略／生命周期 60 项检查、50 项通话策略断言、4 组拨号恢复 HTTP fixture（22 种情形）、unsigned full／sideload 打包检查通过。\n- 首轮完整 iOS XCTest 共 463 项，1 项失败暴露拨号错误被清理吞掉的问题；已修复并增加明确手动重拨检查，最终完整 iOS XCTest **463 项全部通过、0 失败**。测试仅证明自动化覆盖范围，不等于所有实机通话场景通过。\n\n应用源码提交 `f044496` 已推送 VoBLE。两份正式 APK 的包名、版本 126、非 Debug 属性和原发布证书已核验。两份 IPA 来自独立 unsigned Release archive；主 App／Watch／Widget 均为 162，full 保留 Watch，sideload 不含 Watch，均不包含代码签名或描述文件。\n\nApp Store 分发导出已通过主 App／Watch 的 production APNs、主 App／Widget 的共享 App Group、`get-task-allow=false` 和深度签名校验。TestFlight 162 已于 2026-11-03 13:03（北京时间）上传成功，Apple 返回 `Uploaded package is processing` 与 `Upload succeeded`；尚未确认处理完成、外测审核或测试者可更新。GitHub 8 个发布附件已从远端重新下载，校验清单与本地一致，7 个有效载荷的 SHA-256 全部通过。App Store Connect 网页登录已过期，尚未核实后续处理完成与外测分组状态。\n\n## SHA-256\n\n```text\nf1b812499b2174763eaff8aa6203713d198782312b4c71614943ae6fb4d146db  AirSIM-Android-AVF-0.9.8.21-build126.apk\n2c7dff44a660c4a1433a84bc11c4b7f9f548a69083bb1753a61fc6e52401e537  AirSIM-Android-Standalone-0.9.8.21-build126.apk\nf3f3c60f2ccdc68c40f5a8c28bb02e07eb71f13e8ff7551b8680991da731baee  AirSIM-iOS-0.9.8-build162-sideload-unsigned.ipa\nb5b155c59c49c2d6bfa6a69c9e61dbb7fe8c6e2a1c851b396bb483c23d73985d  AirSIM-iOS-0.9.8-build162-unsigned.ipa\nc0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5  LICENSE\n82bb82e0816c778a09b7ddc8cea0f9126847d6e489bf0aeb7fb1dff2dfc54454  NOTICE\n98d05d78721e4e7c859b00c6e34611c4ee0524d6075e9dc641d9f35ecfa7b1dc  THIRD_PARTY_NOTICES.md\n```",
-          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.8.21/AirSIM-iOS-0.9.8-build162-sideload-unsigned.ipa",
-          "size": 7318280,
-          "sha256": "f3f3c60f2ccdc68c40f5a8c28bb02e07eb71f13e8ff7551b8680991da731baee",
           "minOSVersion": "16.3"
         }
       ],
