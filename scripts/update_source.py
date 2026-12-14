@@ -43,6 +43,30 @@ def version_key(value):
     return tuple(numbers), stage, int(match[3] or 0)
 
 
+# Some upstreams (Feather) write their Git commit SHA into CFBundleVersion.
+COMMIT_BUILD = re.compile(r"[0-9a-f]{7,40}")
+
+
+def build_key(value, app):
+    """Order build numbers; a commit SHA is accepted only for apps that opt in.
+
+    A SHA has no order: it ranks below numeric builds of the same version and
+    publication time breaks the tie.
+    """
+    try:
+        return version_key(value)
+    except SourceError:
+        if app.get("commit_build_versions") and COMMIT_BUILD.fullmatch(value):
+            return (), -1, 0
+        raise
+
+
+def check_build(value):
+    """Reject unknown build formats; build_app decides per app whether a SHA is allowed."""
+    if not COMMIT_BUILD.fullmatch(value):
+        version_key(value)
+
+
 def timestamp(value):
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
@@ -153,7 +177,7 @@ def inspect_ipa(path):
                 raise SourceError(f"IPA is missing a string {field}")
             metadata[field] = value
         version_key(metadata["CFBundleShortVersionString"])
-        version_key(metadata["CFBundleVersion"])
+        check_build(metadata["CFBundleVersion"])
         version_key(metadata["MinimumOSVersion"])
         extensions = sorted(name for name in archive.namelist()
                             if name.startswith(root.removesuffix("Info.plist") + "PlugIns/")
@@ -242,7 +266,7 @@ def build_app(app, candidates, get_metadata):
         for key, value in metadata["appPermissions"]["privacy"].items():
             privacy.setdefault(key, value)
         print(f"{app['name']} {release['tag_name']} -> IPA {version} ({build}), iOS {metadata['MinimumOSVersion']}+")
-    versions.sort(key=lambda v: (version_key(v["version"]), version_key(v["buildVersion"]), timestamp(v["date"])), reverse=True)
+    versions.sort(key=lambda v: (version_key(v["version"]), build_key(v["buildVersion"], app), timestamp(v["date"])), reverse=True)
     # SideStore uses version + build as a unique key; keep the newest publication.
     unique = {}
     for version in versions:

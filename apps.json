@@ -2,7 +2,7 @@
   "source": {
     "name": "Apocalypsor's Apps",
     "identifier": "io.github.apocalypsor.altstore-apps",
-    "subtitle": "TiebaPure · EhPanda · NeoBili · AirSIM · HGhubX · LiLite",
+    "subtitle": "TiebaPure · EhPanda · NeoBili · AirSIM · HGhubX · LiLite · Feather",
     "localizedDescription": "自动跟踪上游 GitHub Releases，包含预发布版本。版本号、构建号及最低系统要求均读取自原始 IPA。",
     "websiteURL": "https://github.com/Apocalypsor/altstore-apps",
     "tintColor": "3478F6"
@@ -82,6 +82,19 @@
       "localizedDescription": "轻哩是使用 SwiftUI 和 UIKit 编写的第三方哔哩哔哩客户端。IPA 直接下载自 liuliuya2333/LiLite 的 GitHub Releases，由 SideStore 签名安装。本源包含预发布版本。",
       "iconURL": "https://raw.githubusercontent.com/liuliuya2333/LiLite/v1.0.18/Resources/Brand/icon.png",
       "tintColor": "3F8DF5"
+    },
+    {
+      "name": "Feather",
+      "repository": "claration/feather",
+      "bundleIdentifier": "thewonderofyou.Feather",
+      "asset_pattern": "Feather.ipa",
+      "include_prereleases": true,
+      "commit_build_versions": true,
+      "developerName": "Samara",
+      "subtitle": "使用开发者证书的设备端签名安装工具",
+      "localizedDescription": "开源的 iOS/iPadOS 设备端应用管理与安装工具，使用 Apple Developer Program 证书签名并安装 IPA，支持 AltStore 源、签名选项以及 .deb/.dylib 注入。IPA 直接下载自 claration/feather 的 GitHub Releases，由 SideStore 签名安装。本源包含预发布版本。部分上游版本以 Git 提交号作为构建号。",
+      "iconURL": "https://raw.githubusercontent.com/claration/feather/v2.10.1/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
+      "tintColor": "848EF9"
     }
   ]
 }

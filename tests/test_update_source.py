@@ -72,6 +72,21 @@ class VersionTests(unittest.TestCase):
         self.assertEqual([v["buildVersion"] for v in result["versions"]], ["10", "9"])
         self.assertIn("reupload", result["versions"][0]["downloadURL"])
 
+    def test_commit_sha_builds_require_opt_in(self):
+        sha = "63ec47d071c188f833fd607f152b58a5bc34ab9c"
+        releases = [release("v2.8.2", 1), release("v2.9.0", 2), release("v2.10.1", 3), release("rebuild", 4)]
+        data = {1: metadata("2.8.2", sha), 2: metadata("2.9.0", "1"), 3: metadata("2.10.0", "2.10.0"),
+                4: metadata("2.8.2", "1")}
+        candidates = [(r, r["assets"][0]) for r in releases]
+        with self.assertRaisesRegex(source.SourceError, "Unsupported"):
+            source.build_app(APP, candidates, lambda a: data[a["id"]])
+        result = source.build_app(dict(APP, commit_build_versions=True), candidates, lambda a: data[a["id"]])
+        self.assertEqual([(v["version"], v["buildVersion"]) for v in result["versions"]],
+                         [("2.10.0", "2.10.0"), ("2.9.0", "1"), ("2.8.2", "1"), ("2.8.2", sha)])
+        data[1] = metadata("2.8.2", "nightly")
+        with self.assertRaisesRegex(source.SourceError, "Unsupported"):
+            source.build_app(dict(APP, commit_build_versions=True), candidates, lambda a: data[a["id"]])
+
     def test_wrong_bundle_identifier_stops_publication(self):
         data = metadata()
         data["CFBundleIdentifier"] = "wrong.app"
@@ -147,6 +162,23 @@ class IpaTests(unittest.TestCase):
         self.assertEqual(result["CFBundleVersion"], "158")
         self.assertIn("NSCameraUsageDescription", result["appPermissions"]["privacy"])
         self.assertEqual(entitlements.call_count, 2)
+
+    @patch.object(source, "signed_entitlements", return_value=[])
+    def test_commit_sha_build_kept_verbatim_and_other_builds_still_checked(self, entitlements):
+        def inspect(build):
+            main = {key: value for key, value in metadata("2.8.2", build).items()
+                    if key.startswith("CF") or key == "MinimumOSVersion"}
+            main["CFBundleExecutable"] = "App"
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "app.ipa"
+                with zipfile.ZipFile(path, "w") as archive:
+                    archive.writestr("Payload/App.app/Info.plist", plistlib.dumps(main))
+                    archive.writestr("Payload/App.app/App", b"main binary")
+                return source.inspect_ipa(path)
+        sha = "63ec47d071c188f833fd607f152b58a5bc34ab9c"
+        self.assertEqual(inspect(sha)["CFBundleVersion"], sha)
+        with self.assertRaisesRegex(source.SourceError, "Unsupported"):
+            inspect("nightly")
 
     def test_multiple_main_apps_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
