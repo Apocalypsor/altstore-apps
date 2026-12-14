@@ -370,6 +370,16 @@
       "tintColor": "2F80ED",
       "versions": [
         {
+          "version": "0.9.11",
+          "buildVersion": "218",
+          "date": "2026-12-14T04:37:06Z",
+          "localizedDescription": "正式版 · GitHub v0.9.11\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.11\n\n# AirSIM 0.9.11\n\niPhone 与 Apple Watch 构建 218，Android Standalone 与 AVF Bridge 构建 157。建议同时升级 iPhone 和安卓端。\n\n## 设备配对与连接\n\n- 修复 iPhone 提示配对完成、设备却没有出现在列表中的问题。收到有效配对回执后立即保存设备，即使网关暂时离线也能看到它。\n- 配对记录、短信加密状态和通话网关连接状态分别显示。重新配对同一台手机时更新原设备的凭据，避免旧连接覆盖新状态。\n- Android 可同时监听可用的 Wi-Fi 和热点地址，减少切换网络后设备无法连接的问题。\n\n## 短信与通知\n\n- 合并同一条短信的通知预览和系统短信记录，减少重复提醒。修正部分小米通知把未读条数带入短信正文的问题。\n- 收到可核实的原始短信后，使用真实发件号码关联会话和回复。仅有“中国电信”等通知标题时不会猜测号码。\n- 改善重新配对后的加密短信接收。历史消息若缺少原密钥，升级无法恢复其正文。\n- Relay 增加并发推送去重。自建 Relay 的用户请同步更新本版本的 `push-relay-worker`，仅升级客户端无法获得服务端修复。\n\n## 下载与安装\n\n- **AirSIM-Android-Standalone-0.9.11.apk** 适合大多数用户，内置 Agent。\n- **AirSIM-Android-AVF-0.9.11.apk** 供已有 AVF Linux 部署使用，Linux Agent 保持 v0.4.7。\n- **AirSIM-iOS-0.9.11-build218-unsigned.ipa** 包含 Watch，**AirSIM-iOS-0.9.11-build218-sideload-unsigned.ipa** 不含 Watch。两者都需要自行重签。TestFlight 和 App Store 由 Apple 单独分发。\n- 安卓正式包沿用原发布证书。调试包与正式包签名不同，请先确认安装渠道，避免卸载造成配对数据丢失。\n- 附件提供 SHA256SUMS.txt、LICENSE、NOTICE 和 THIRD_PARTY_NOTICES.md。\n\n## 已知限制\n\n纯本地跨端协商及零 Relay 流量尚未完成端到端验收。通知预览可能缺少卡槽或号码，仍需以原始短信为准。本次不更新 MU300 固件。",
+          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.11/AirSIM-iOS-0.9.11-build218-sideload-unsigned.ipa",
+          "size": 8977869,
+          "sha256": "df820cddd97473991218ebd7c898489a27ada75c44ac8619514b5fca8c52dc18",
+          "minOSVersion": "16.3"
+        },
+        {
           "version": "0.9.10",
           "buildVersion": "217",
           "date": "2026-12-12T18:38:06Z",
@@ -457,16 +467,6 @@
           "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.8.23/AirSIM-iOS-0.9.8-build172-sideload-unsigned.ipa",
           "size": 7529203,
           "sha256": "010019b016a664ec94aca6ed52af7213035a1e63885f7762a1dca4bada35e7ba",
-          "minOSVersion": "16.3"
-        },
-        {
-          "version": "0.9.8",
-          "buildVersion": "169",
-          "date": "2026-11-04T13:58:30Z",
-          "localizedDescription": "正式版 · GitHub v0.9.8.22\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.8.22\n\n# AirSIM Apps v0.9.8.22 — 灵动岛、设置与安卓兼容性改进\n\n2026-11-04（Asia/Shanghai），基于 develop。Android Standalone／AVF Bridge **0.9.8.22（127）**；iPhone／Watch／Widget **0.9.8（169）**。\n\n## 更新内容\n\n- 灵动岛统一 Wi-Fi、蓝牙、双通道组合、云端和离线图标，覆盖紧凑态、最小态、展开态与设备列表。双通道组合表示两条本地链路均在线；活动内容过期不会直接判定设备离线。\n- 开屏更新介绍优先展示新版灵动岛、设置分类和短信搜索，保留 U30Air、小组件、试验性 TLS 公网及未读／未接提醒说明。\n- 设置页面按用途分类、减少重复入口并优化滚动性能；底部标签保持展开，调整图标尺寸及顶部滚动过渡。\n- 短信支持搜索联系人、号码和内容；大尺寸小组件最多展示最近五条通话与短信，保留未读／未接标识、电量和设备／模式切换。\n- 修复 iOS 27.2 部分运行时上的 Date 比较符号兼容问题，避免相关调用触发启动或连接期间崩溃。\n- 通用 Android 应用新增 Agent 音频能力检测和具体适配提示，改进 Root／Shizuku 权限通道生命周期、PCM 音频路由及 SIM 号码显示。包含 Redmi 9 机型适配，但不拆分厂商 APK。\n- 集成 PR #29 的通话身份、结束状态与短信 SIM 线路处理，保留拨号操作去重和接通前只收音频约束。\n- 仓库加入复用 Worker 逻辑的自托管 Relay 部署方案；本次发布不会自动修改用户的服务器。\n\n## 更新与兼容性\n\n- Android 正式包沿用原发布证书。Debug／第三方重签名包可能无法直接覆盖；本发布不要求卸载现有应用或清除配对。\n- GitHub 的 full／sideload IPA **未签名**，必须用自己的 Apple 开发者身份签名；full 包含 Watch，sideload 不含 Watch。主 App 和小组件的 App Group 必须匹配。\n- PR #29 需要兼容 Agent 与 Worker。维护者的 Cloudflare Worker 已于本次发布前部署兼容版本；自建服务需按 [协议兼容说明](../reviews/pr29-api-compatibility.md) 更新。U30Air 由其设备端项目同步，不能把更新 iPhone 当作已升级设备。\n- 不发布独立 AVF Linux Agent 或 U30Air R18 固件。U30Air R18 仍暂停发布，设备端联合验收独立进行。\n- 运营商早期媒体需设备与运营商提供下行音频，接通前不提前计时、不启用麦克风上行；不保证所有拒接或挂断都有公告。部分安卓机型已由用户完成双向声音验证，不代表全部品牌／系统兼容。\n- TLS 公网功能仍为试验性，需自建可入站网关、有效证书和独立音频转发；小组件刷新由系统调度；纯本地跨端零 Relay 流量仍需端到端验收。\n\n## 验证与发布状态\n\niOS 全部 489 项单元／集成测试通过；Android Standalone 测试通过；两种正式 APK 的包名、版本、非 Debug 标志和原发布证书已核验。iOS production 分发包已核验主 App／Watch 的 APNs、主 App／Widget 的 App Group、不可调试及深度签名。unsigned full／sideload 包均已验证版本 169 和无签名内容。Date 运行时导入检查通过。TestFlight 169 已于 2026-11-04 21:52（北京时间）上传成功；Apple 返回 `Upload succeeded` 与 `Uploaded package is processing`，尚未确认处理完成及外测可用。新版开屏首页已在 Duo 模拟器展开屏检查，无文字遮挡。模拟测试不能替代锁屏来电、双向通话、VPN／Wi-Fi 切换、多卡短信及运营商早期媒体的真实设备验证。\n\n源码提交 `8488b67` 与版本标签已推送 develop；GitHub Release 已公开为最新版本。8 个发布附件已重新下载，校验清单与本地一致，7 个有效载荷的 SHA-256 全部通过。App Store Connect 网页登录失效，本轮只能确认 TestFlight 169 上传成功，不能确认处理完成、外测审核或测试者可更新。\n\n## SHA-256\n\n```text\n32ab0713c90dda1e110306b1510eec7ad6e3492d536d598e2e98b0258c2851a2  AirSIM-Android-AVF-0.9.8.22-build127.apk\n834278a409074f8a0114ee6f183c5174821991f51f798a4c9349c38e4cc2a2b4  AirSIM-Android-Standalone-0.9.8.22-build127.apk\nccb4f9332e0186ab733523df4ade5a3a5e47ff62ad3e5843701e15df43a3a74e  AirSIM-iOS-0.9.8-build169-sideload-unsigned.ipa\n72a467755f53a193d8aabdd5c29de111dd63f09ff61fe7ef1bfbc5c0eb6f0844  AirSIM-iOS-0.9.8-build169-unsigned.ipa\nc0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5  LICENSE\n82bb82e0816c778a09b7ddc8cea0f9126847d6e489bf0aeb7fb1dff2dfc54454  NOTICE\n98d05d78721e4e7c859b00c6e34611c4ee0524d6075e9dc641d9f35ecfa7b1dc  THIRD_PARTY_NOTICES.md\n```",
-          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.8.22/AirSIM-iOS-0.9.8-build169-sideload-unsigned.ipa",
-          "size": 7513123,
-          "sha256": "ccb4f9332e0186ab733523df4ade5a3a5e47ff62ad3e5843701e15df43a3a74e",
           "minOSVersion": "16.3"
         }
       ],
@@ -598,6 +598,16 @@
       "tintColor": "3F8DF5",
       "versions": [
         {
+          "version": "1.0.77",
+          "buildVersion": "102",
+          "date": "2026-12-14T04:53:17Z",
+          "localizedDescription": "正式版 · GitHub v1.0.77\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.77\n\n### 新功能\n\n- AI 字幕：\n  - 没有字幕的视频，在字幕面板（半屏和全屏都有）里点「AI 字幕」，用本机语音识别生成字幕，不用 API Key。\n  - 生成后自动选上并保存在本机，下次打开这个视频时，它会和视频自带的字幕排在一起（「中文 · 本机生成（AI）」）。\n  - iOS 26 起用系统的 SpeechTranscriber，第一次识别某种语言时会先下载语音模型；iOS 17/18 用系统的语音识别。\n  - 「转写服务」里可以换成兼容 OpenAI 接口的在线服务，可以直接用 Agent 里配好的 Key。只能试看的充电视频不能生成。\n  - 这部分还没在真机上实测，遇到问题请反馈。\n- 多线程加速（默认关）：在 设置 › 网络连接 › 视频线路 里打开。\n  - 把视频切成小块，从多个节点同时下载，主要是给海外网络用的；线程数可选自动（4–16）、4、8、16。\n  - 直播、离线缓存、投屏和 AirPlay 不走加速，加速出错时自动回到直连。\n  - 海外网络下的实际提速效果还没实测。\n\n### 改进\n\n- 横竖屏切换：\n  - 进全屏不再先停在一张冻住的截图上，转屏前后画面一直在播。\n  - 控件在转屏动画结束时就出来，不再转完愣一下才跳出来。\n  - 退全屏时横屏控件立刻收起，不再跟着画面一起转；转完马上露出小窗，状态栏也随转屏一起回来。\n- 从作品详情、UP 主空间等页面返回视频页或番剧页时接着播，不再黑屏重新加载。\n- 番剧简介页照官方客户端重排：标题、统计行、追番按钮、选集卡片、花絮和相关推荐的尺寸、字号、间距都照官方。\n- 视频页照官方规格：\n  - 相关推荐换成官方卡片。\n  - 分 P 选集条重排。\n  - 「简介 评论」标签和下面的内容对齐。\n- 列表照官方客户端尺寸：稍后再看、历史、收藏、排行、搜索、追番、关注 / 粉丝、消息等页面，封面、字号和边距都按官方规格，每行下面加细线。\n- 信息流、搜索结果、番剧卡、直播卡、动态卡和评论跟随「字号」设置，换字体时也一起变。\n- 投币弹窗照 PiliPlus 重做：\n  - 全屏半透明浮层，左右切换投一枚或两枚。\n  - 点 22 娘或上滑投币。\n- UP 主投稿列表的「定位至上次观看」改成按观看记录找，没在「播放全部」里看过也能用。\n- 主题商店标出「适配 Duo」的主题；在 iPhone Duo 上，首页多一排专区，筛选里也多一个「适配 Duo」。\n- 作品详情和 UP 主资料页滚动更顺。\n- 离线缓存的全屏播放也有转屏键，手机竖过来时点一下就转成竖屏（这部分还没在真机上实测）。\n- 为防止被注入和篡改，App 在被越狱插件注入、在 LiveContainer 这类 App 里托管运行，或代码被改过时，会在启动时直接退出。自己重签安装不受影响。\n\n### 修复\n\n- iOS 27 上点开消息提醒或 Agent 通知时闪退。\n- 充电专属视频（试看）切到听视频时放不出声。\n- iOS 17 悬浮底栏：从竖屏视频返回后多出一条系统底栏。\n- 大力下拉 UP 主空间弹窗时一顿一顿。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.77/LiLite-1.0.77-unsigned.ipa",
+          "size": 39887499,
+          "sha256": "fa576cf2357b2d49274c125e9aa0dac3d76bcbdd981158ccc1fb8e723a1601a7",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0.76",
           "buildVersion": "101",
           "date": "2026-12-13T19:53:10Z",
@@ -686,16 +696,6 @@
           "size": 37140992,
           "sha256": "d2ae250851c16a633405ff2ac8598287c3181aca02773a8f88451e70ace62904",
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.67",
-          "buildVersion": "92",
-          "date": "2026-12-07T09:32:50Z",
-          "localizedDescription": "正式版 · GitHub v1.0.67\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.67\n\n### 新功能\n\n- 接力（Handoff）：在 iPhone 上看的视频、番剧、竖屏视频或直播间，可以在 iPad 等另一台设备上从程序坞接着打开，视频从同一进度继续。另一台设备没装轻哩时会打开 bilibili.com 的同一页面。两台设备上的轻哩需要用同一个签名团队签名，接力才能互通。\n- 竖屏视频：点标题会打开简介，有完整标题、播放数、弹幕数、发布日期、BV 号和简介，下面接着是评论，视频照常播放。iPad 上仍是原地展开标题。\n- 设置 › 详情与播放控制 里加了两个开关：\n  - 「离开视频页时恢复亮度」：默认打开，和以前一样。关掉后，在画面上滑动调的亮度离开视频页后保持不变。\n  - 「界面保持竖屏」：默认关闭，只在手机上有。打开后侧躺时首页等页面不跟着转，全屏播放照常横过来。\n\n### 改进\n\n- 合集面板：正在播放的多 P 视频会把分 P 铺成网格，当前这一 P 高亮并滚到中间。标题里本来就带 P 号的，不再显示成「P1 【P1】…」。\n- 听视频：从视频切到听视频几乎立刻出声，从视频当前的位置接着播。\n- 顶栏渐变模糊：参照系统导航栏的柔和边缘重做。浅色下不再像盖了一层灰，深色下不再发黑。\n\n### 修复\n\n- 投币不再弹「非法访问」。投币需要账号完成过「我的 › 移动端授权」，没授权时会提示先去授权。\n- 非全屏播放时，选了字幕却不显示。\n- 扫一扫：扫电视、平板或第三方客户端的登录二维码后卡住，不跳确认页。\n- 换过应用图标后，再选「默认」换不回来。\n- UP 主空间：标签条固定在顶栏下时，顶栏和「主页 / 动态 / 投稿」之间不再夹着一道模糊横条。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.67/LiLite-1.0.67-unsigned.ipa",
-          "size": 37003036,
-          "sha256": "8c4a676a2f1eee1255daa54f9513c4c336cbf7de2b0c1a164427dd76238ec323",
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -706,7 +706,7 @@
           "NSLocalNetworkUsageDescription": "发现并连接同一网络上的投屏设备",
           "NSMicrophoneUsageDescription": "在你开启助手听写时，用麦克风接收你的语音。",
           "NSPhotoLibraryAddUsageDescription": "保存你选择的图片、实况照片或视频到相册",
-          "NSSpeechRecognitionUsageDescription": "把你说的话转成助手消息。设备无法本地识别时，语音会交由 Apple 的语音识别服务处理。"
+          "NSSpeechRecognitionUsageDescription": "把你说的话转成助手消息（设备无法本地识别时，语音会交由 Apple 的语音识别服务处理）；在本机识别视频里的语音，生成 AI 字幕。"
         }
       }
     }
