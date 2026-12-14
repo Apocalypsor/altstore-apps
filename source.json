@@ -1,7 +1,7 @@
 {
   "name": "Apocalypsor's Apps",
   "identifier": "io.github.apocalypsor.altstore-apps",
-  "subtitle": "TiebaPure · EhPanda · NeoBili · AirSIM · HGhubX · LiLite",
+  "subtitle": "TiebaPure · EhPanda · NeoBili · AirSIM · HGhubX · LiLite · Feather",
   "localizedDescription": "自动跟踪上游 GitHub Releases，包含预发布版本。版本号、构建号及最低系统要求均读取自原始 IPA。",
   "websiteURL": "https://github.com/Apocalypsor/altstore-apps",
   "tintColor": "3478F6",
@@ -598,6 +598,16 @@
       "tintColor": "3F8DF5",
       "versions": [
         {
+          "version": "1.0.78",
+          "buildVersion": "103",
+          "date": "2026-12-14T16:46:20Z",
+          "localizedDescription": "正式版 · GitHub v1.0.78\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.78\n\n### 新功能\n\n- 补帧（Beta，默认关）：在 设置 › 画面与音轨 › 画质增强 里打开，iOS 26 起才有这个开关。\n  - 24、25、30 帧的视频补到 48–60 帧，App 内核和系统内核都能用。\n  - 直播、HDR、超过 1080P 或 30 帧的视频、倍速、画中画、隔空播放、低电量模式和手机过热时自动不补，原因写在「播放信息」的「补帧」一行。\n  - 更耗电、更容易发热；用 App 内核时，画面和声音会一起晚约 1.5 帧。隔空播放还没实测。\n- 竖屏模式照官方：\n  - 竖着的视频在视频页点全屏，会进入竖屏模式，可以上下滑看更多视频。设置 › 详情与播放控制 › 竖屏模式 里可以关掉「竖屏视频全屏用竖屏模式播放」。\n  - 竖屏模式有自己的「播放方式」，和视频页的「播放顺序」分开。默认自动循环，和官方一样；选「自动连播」时，播完会像上滑一样翻到下一条。\n\n### 改进\n\n- 「播放顺序」默认照官方改成自动连播：合集、分 P 接着播下一个，单个视频播完出结束页（原来默认播完暂停）。自己选过的不受影响。\n- 离线缓存：下载中进度条下面显示下载速度和「已下载 / 总大小」，暂停时也显示已下载多少。\n- 空降助手接上 BilibiliSponsorBlock 的服务器列表，打开就能用（GitHub #50）：\n  - 默认「自动」，官方服务器连不上时依次换镜像。\n  - 设置 › 空降助手 › 服务器 里可以手动选服务器，能看到各台的地区和实测延迟，也可以填自定义地址。\n- AI 字幕：\n  - 生成时显示进度；没生成成功时写明原因。\n  - 充电专属视频也能生成：充过电的识别完整音频，只能试看的识别能试看的那一段。\n  - 这部分还没在真机上实测。\n- 动态卡片：主题带页面壁纸或玻璃卡片时，卡片加左右边距和圆角，露出壁纸；没装这类主题时照官方铺满屏宽。\n- 竖屏视频在视频页播完时，拉高的播放器先收回 16:9，再出结束页；点重播再展开。\n\n### 修复\n\n- 在 LiveContainer 里打开就闪退。现在可以在容器里正常使用，第一次打开时提示运行在容器环境；由于第三方库注入存在未知性，这类安装不会向轻哩上报崩溃。没在容器里时，被注入的 App 仍会在启动时退出。（还没在真的 LiveContainer 里实测，遇到问题请反馈。）\n- 播放数、粉丝数等计数四舍五入到整数：现在照官方显示一位小数，10.7万 不再显示成 11万。\n- 关掉竖屏模式后，竖屏视频全屏播完的结束页按横屏排版，两头出屏，返回、收藏、分享都看不到。\n- 短信登录：填了验证码仍提示「请先获取验证码」。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.78/LiLite-1.0.78-unsigned.ipa",
+          "size": 39962599,
+          "sha256": "c38b579cee7744d8658c3bcc9c1eb2913f26252dc3109616e5bd3932451b0106",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0.77",
           "buildVersion": "102",
           "date": "2026-12-14T04:53:17Z",
@@ -686,16 +696,6 @@
           "size": 37302136,
           "sha256": "e8014da1d02f3673f5002d58f5246b4b0cd710e905de827ee841bb992e22b42c",
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.68",
-          "buildVersion": "93",
-          "date": "2026-12-08T01:49:12Z",
-          "localizedDescription": "正式版 · GitHub v1.0.68\nhttps://github.com/liuliuya2333/LiLite/releases/tag/v1.0.68\n\n### 新功能\n\n- 动态页标签布局重做：\n  - 手机上顶部只留「全部 / 投稿 / 番剧 / 专栏」一行和发动态按钮。\n  - UP 主头像栏是列表的第一行，随列表滚走；正在直播的排前面，有更新的带小点。\n  - 点 UP 主进入「某某的动态」页，页内头像栏可以直接换别的 UP 主。\n  - iPad 和展开的 Duo 默认用左侧栏。\n- 「N 人正在看」回来了：显示在视频页数据行末尾、全屏标题后面和竖屏视频返回键旁边，每 15 秒更新一次。竖屏视频标题下多一行播放量，点它和点标题一样打开简介。\n- 多 P 视频的选集右边加了「共 N P ›」：点开用两列列出全部分 P，停在正在播的那一 P，点哪个切哪个。\n- UP 主投稿列表：在这位 UP 的「播放全部」里看过时，「播放全部」旁边会出现「定位至上次观看」，滚到上次看的视频并短暂标亮。\n- 评论的长按菜单和 ⋮ 菜单里直接加了「在本机屏蔽此用户」，不用再进「举报评论」翻到底。\n\n### 改进\n\n- 动态详情的点赞列表照官方重做：头像、等级、签名，右边按关系显示「关注 / 回关 / 已关注 / 已互粉」。\n- 直播间全屏时，侧边的聊天等面板点旁边画面就能收起，✕ 也更好点了。\n\n### 修复\n\n- 默认画面尺寸设成 16:9、4:3 或拉伸时，竖屏视频不再被压成横条，按原比例显示。\n- 关掉「听视频」面板后声音会停下，视频从听到的位置接着播。\n- 竖屏刷视频时开着「后台继续播放」，离开 App 不再停播。\n- 后台继续播放回到 App 时，画面不再停在旧的一帧一秒多才跳。\n- 竖屏视频横过手机不再自动进全屏。\n- 从搜索结果打开视频后侧划返回，有时整个搜索被滑走、再点搜索框又跳回视频。\n- 动态页 UP 主头像栏只能加载第一页。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
-          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.68/LiLite-1.0.68-unsigned.ipa",
-          "size": 37140992,
-          "sha256": "d2ae250851c16a633405ff2ac8598287c3181aca02773a8f88451e70ace62904",
-          "minOSVersion": "17.0"
         }
       ],
       "appPermissions": {
@@ -708,6 +708,121 @@
           "NSPhotoLibraryAddUsageDescription": "保存你选择的图片、实况照片或视频到相册",
           "NSSpeechRecognitionUsageDescription": "把你说的话转成助手消息（设备无法本地识别时，语音会交由 Apple 的语音识别服务处理）；在本机识别视频里的语音，生成 AI 字幕。"
         }
+      }
+    },
+    {
+      "name": "Feather",
+      "bundleIdentifier": "thewonderofyou.Feather",
+      "developerName": "Samara",
+      "subtitle": "使用开发者证书的设备端签名安装工具",
+      "localizedDescription": "开源的 iOS/iPadOS 设备端应用管理与安装工具，使用 Apple Developer Program 证书签名并安装 IPA，支持 AltStore 源、签名选项以及 .deb/.dylib 注入。IPA 直接下载自 claration/feather 的 GitHub Releases，由 SideStore 签名安装。本源包含预发布版本。部分上游版本以 Git 提交号作为构建号。",
+      "iconURL": "https://raw.githubusercontent.com/claration/feather/v2.10.1/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
+      "tintColor": "848EF9",
+      "versions": [
+        {
+          "version": "2.10.0",
+          "buildVersion": "2.10.0",
+          "date": "2026-12-09T05:49:34Z",
+          "localizedDescription": "正式版 · GitHub v2.10.1\nhttps://github.com/claration/feather/releases/tag/v2.10.1\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Added app update checker inside of library.\n* Added option to merge entitlements inside of signing options.\n* Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\n* Added Korean localization by @seomin0610 in #674\n* Added an alert before initiating a download via URL scheme.\n* Added minimum iOS information within app details by @Am1nCmd in #721\n* Added MikeBuildsApps as a default source.\n* Fixed Mac Catalyst importing issues by @Nyasami in #763\n* Fixed crash when checking certificate revocation.\n* Removed unused settings bundle.\n\n## New Contributors\n* @seomin0610 made their first contribution in https://github.com/claration/Feather/pull/674\n\n**Full Changelog**: https://github.com/claration/Feather/compare/v2.9.0...v2.10.1",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
+          "size": 14207944,
+          "sha256": "5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.9.0",
+          "buildVersion": "1",
+          "date": "2026-07-05T02:11:53Z",
+          "localizedDescription": "正式版 · GitHub v2.9.0\nhttps://github.com/claration/feather/releases/tag/v2.9.0\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Added tweak options in default signing options.\n* Added ability to search for identifier's in Library @ismailcarlik in https://github.com/claration/Feather/pull/652\n* Fixed issue in the file enumeration logic, by using the path property instead of method.\n* Fixed credit links.\n* Fixed duplicate repository in recommended repositories.\n\n## New Contributors\n* @xiangfeidexiaohuo made their first contribution in https://github.com/claration/Feather/pull/634\n* @osageling made their first contribution in https://github.com/claration/Feather/pull/642\n\n**Full Changelog**: https://github.com/claration/Feather/compare/v2.8.2...v2.9.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.9.0/Feather.ipa",
+          "size": 14241853,
+          "sha256": "833c57d3c4bf4b4a9fe408be72e1c720cbb949f736a00286750f50e7915730ea",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.8.2",
+          "buildVersion": "63ec47d071c188f833fd607f152b58a5bc34ab9c",
+          "date": "2026-04-22T09:18:46Z",
+          "localizedDescription": "正式版 · GitHub v2.8.2\nhttps://github.com/claration/feather/releases/tag/v2.8.2\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Added support for Catalyst targets.\n* Added ability to rename existing certificates.\n* Added Arabic localizations by @mohammed1d1 in https://github.com/CLARATION/Feather/pull/624\n\n## New Contributors\n* @mohammed1d1 made their first contribution in https://github.com/CLARATION/Feather/pull/624\n\n**Full Changelog**: https://github.com/CLARATION/Feather/compare/v2.7.0...v2.8.2",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.8.2/Feather.ipa",
+          "size": 14242031,
+          "sha256": "4b93e029f0e779757b51938ac7ec1a3613c3744cc6a66b6bf2142d5ad39025ae",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.7.0",
+          "buildVersion": "1",
+          "date": "2026-04-05T16:01:10Z",
+          "localizedDescription": "正式版 · GitHub v2.7.0\nhttps://github.com/claration/feather/releases/tag/v2.7.0\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Added support for using remote pairing on 17.4+, for 17.3 and below, use a standard pairing file.\n* Added more recommended sources by @CelloSerenity in https://github.com/CLARATION/Feather/pull/585\n* Added option to inject into all available extensions within an app by @waruhachi in https://github.com/CLARATION/Feather/pull/592\n\n## New Contributors\n* @waruhachi made their first contribution in https://github.com/CLARATION/Feather/pull/592\n\n**Full Changelog**: https://github.com/CLARATION/Feather/compare/v2.6.0...v2.7.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.7.0/Feather.ipa",
+          "size": 14154834,
+          "sha256": "ae4ec9bf6def2632834df5ba6c76adc8659d07dec749d993e36254a209d7e036",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.6.0",
+          "buildVersion": "1",
+          "date": "2026-02-04T08:07:54Z",
+          "localizedDescription": "正式版 · GitHub v2.6.0\nhttps://github.com/claration/feather/releases/tag/v2.6.0\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Migrated codebase to use the *OS 26 SDK with help from @Nyasami.\n* Added Liquid Glass icon.\n* Added iOS 26 BackgroundTasks API for background downloads.\n* Added appearance options for changing library icon appearance (Light/Dark) on iOS 18.0+ with help from @hugeBlack.\n  * Tinting options are available on iOS 18.2+.\n* Added appearance options for custom tint color.\n* Added success alert when updating SSL certificates by @planeklm.\n* Fixed issue where bundle was using outdated SSL certificates, causing common issues regarding being stuck on \"Ready\".\n* Fixed incorrect handling of `NSExtension` modifications by @Nyasami.\n* Fixed issue where certain app names would not appear in Library by @Nyasami.\n* Fixed an issue where certain apps weren't able to install by deleting a leftover `_CodeSignature` directory by @Nyasami.\n* Fixed issue where a malicious `.deb` was able to make Feather crash on launch.\n* Made the iOS 26+ arm64e slice fixup run regardless of version, mainly for exports.\n\n## Preview\n\n| <img width=\"3306\" height=\"1788\" alt=\"MERGED_IMAGE\" src=\"https://github.com/user-attachments/assets/6a0b6981-0b94-4b4b-9199-f14a4c1ffe61\" /> |\n|:-:|\n\n## New Contributors\n* @binnichtaktiv made their first contribution in https://github.com/khcrysalis/Feather/pull/548\n* @planeklm made their first contribution in https://github.com/khcrysalis/Feather/pull/572\n\n**Full Changelog**: https://github.com/khcrysalis/Feather/compare/v2.5.0...v2.6.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.6.0/Feather.ipa",
+          "size": 14118478,
+          "sha256": "01f4d8dc7c8ae97ed82943d668d1937b8ec8009dbfa0b6f45375b815c842a191",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.5.0",
+          "buildVersion": "1",
+          "date": "2025-12-23T01:13:23Z",
+          "localizedDescription": "正式版 · GitHub v2.5.0\nhttps://github.com/claration/feather/releases/tag/v2.5.0\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Added the ability to choose when to stay active in the background by @Nyasami in https://github.com/khcrysalis/Feather/pull/502\n  - It will keep itself active when content is being downloaded or being installed.\n* Added ability for signing services to bundle default certificates inside of Feather, by following a set scheme: \n  - References in code to how it imports signing-assets can be found [here](https://github.com/khcrysalis/Feather/blob/main/Feather/FeatherApp.swift#L196-L245).\n  ```\n  Feather.app\n   |__ signing-assets\n         |__ SuperDuperSign\n               |__ file.p12\n               |__ file.mobileprovision\n               |__ file.txt\n         |__ SuperDuperUltraSign\n               |__ file.p12\n               |__ file.mobileprovision\n               |__ file.txt\n  ``` \n* Added LocalDevVPN integration by @CelloSerenity in https://github.com/khcrysalis/Feather/pull/546\n  * Also removed mentions of StosVPN as that is no longer on the App Store.\n* Added alerts for export/copy repo buttons by @neoarz in https://github.com/khcrysalis/Feather/pull/536\n* Added support for altstudio date format (#529) by @Nyasami in https://github.com/khcrysalis/Feather/pull/532\n* Fixes theme section clipping on iOS 26 by @shgew in https://github.com/khcrysalis/Feather/pull/492\n* Fixes text cutoff in donation banner by @scratchyone in https://github.com/khcrysalis/Feather/pull/494\n* Made unsigned/signed sections in the library tab not appear unless populated by @sdhEmily in https://github.com/khcrysalis/Feather/pull/500\n\n## New Contributors\n* @shgew made their first contribution in https://github.com/khcrysalis/Feather/pull/492\n* @scratchyone made their first contribution in https://github.com/khcrysalis/Feather/pull/494\n* @sdhEmily made their first contribution in https://github.com/khcrysalis/Feather/pull/500\n* @mattp12 made their first contribution in https://github.com/khcrysalis/Feather/pull/518\n* @neoarz made their first contribution in https://github.com/khcrysalis/Feather/pull/536\n\n**Full Changelog**: https://github.com/khcrysalis/Feather/compare/v2.4.0...v2.5.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.5.0/Feather.ipa",
+          "size": 12720470,
+          "sha256": "a458af86ed44814324acbc375c5dba98a6689b5e7dadb98eb8aa0da13e205a0a",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.4.0",
+          "buildVersion": "9a75da1fd4571c86c0b713694fbf0e0f654bf606",
+          "date": "2025-09-26T22:49:23Z",
+          "localizedDescription": "正式版 · GitHub v2.4.0\nhttps://github.com/claration/feather/releases/tag/v2.4.0\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Fixes some repositories date from incorrectly showing, by adding another `date` key that people may use instead of `dateAdded`\n* Added sign & install option, which attempts to install after signing by @Nyasami in https://github.com/khcrysalis/Feather/pull/478\n* Added simplified Chinese localisation by @lcp29 in https://github.com/khcrysalis/Feather/pull/486\n* Updated turkish localization by @ismailcarlik in https://github.com/khcrysalis/Feather/pull/467\n* Updates built-in SSL certificates\n\n## New Contributors\n* @lcp29 made their first contribution in https://github.com/khcrysalis/Feather/pull/486\n\n**Full Changelog**: https://github.com/khcrysalis/Feather/compare/v2.3.1...v2.4.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.4.0/Feather.ipa",
+          "size": 12711617,
+          "sha256": "14c117b26d7658b1777fa43b6a28bea4f4f94a71c4cfd19ad3c1ddbd90032d1b",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.3.1",
+          "buildVersion": "4d38127c4f435f70c0c0d2d8a0318ca801762fde",
+          "date": "2025-08-08T08:16:25Z",
+          "localizedDescription": "正式版 · GitHub v2.3.1\nhttps://github.com/claration/feather/releases/tag/v2.3.1\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n* Fixed injection path by @Nyasami in https://github.com/khcrysalis/Feather/pull/461\n\n\n**Full Changelog**: https://github.com/khcrysalis/Feather/compare/v2.3.0...v2.3.1",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.3.1/Feather.ipa",
+          "size": 12633984,
+          "sha256": "6927656ae08a47c2beab7568d35c9eb2ce29f9d7710e8c42794add2a4eff2227",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.3.0",
+          "buildVersion": "3219421717ea184cb9ade6892095c0be59b1a994",
+          "date": "2025-08-04T03:04:43Z",
+          "localizedDescription": "正式版 · GitHub v2.3.0\nhttps://github.com/claration/feather/releases/tag/v2.3.0\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n\n* Adds proper app listings when tapping on an app cell, available for iOS 17+\n  * This shows displays `Author`, `Screenshots`, `What's Changed`, etc.\n* Adds more icons in the settings tab by @Nyasami in https://github.com/khcrysalis/Feather/pull/418\n* When pressing on `Submit Feedback`, we now prefill issue body with metadata with necessary info for debugging, by @castdrian in https://github.com/khcrysalis/Feather/pull/429\n* Add bulk deletions for library tab by @Nyasami in https://github.com/khcrysalis/Feather/pull/436\n* Add missing Polish localizations by @marcinmajsc\n* Add missing Vietnamese localizations by @arm64x\n\n## Preview\n\n| <img width=\"414\" height=\"896\" alt=\"IMG_6429\" src=\"https://github.com/user-attachments/assets/d214eb56-a281-4fda-8eb7-58ffaa2c3fd5\" /> | <img width=\"414\" height=\"896\" alt=\"IMG_6431\" src=\"https://github.com/user-attachments/assets/3fa587af-c99c-49b5-b5ab-4326a5a7dc0f\" /> | <img width=\"414\" height=\"896\" alt=\"IMG_6430\" src=\"https://github.com/user-attachments/assets/3bc836de-958a-486b-8511-f964a3827a90\" />  |\n|:-:|:-:|:-:|\n\n\n\n\n## New Contributors\n* @braless made their first contribution in https://github.com/khcrysalis/Feather/pull/415\n* @Nyasami made their first contribution in https://github.com/khcrysalis/Feather/pull/418\n\n**Full Changelog**: https://github.com/khcrysalis/Feather/compare/v2.2.2...v2.3.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.3.0/Feather.ipa",
+          "size": 12695588,
+          "sha256": "a2cdbb8d2163904c4967b31da6d327816ad00ec45643a36c680d3f68fb9fa93d",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.2.2",
+          "buildVersion": "8fa798f282c1e914950bb730c74ec2484143e0a2",
+          "date": "2025-06-29T13:25:07Z",
+          "localizedDescription": "正式版 · GitHub v2.2.2\nhttps://github.com/claration/feather/releases/tag/v2.2.2\n\nThank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\n## What's Changed\n- Fixed issue regarding a persistent invalid watchOS app, by just deleting it entirely.\n\n**Full Changelog**: https://github.com/khcrysalis/Feather/compare/v2.2.1...v2.2.2",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.2.2/Feather.ipa",
+          "size": 12474512,
+          "sha256": "58697b32378369b7fb64edcc6946870567a6b4bf9afcaed18554c04ddd8c47c4",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
       }
     }
   ],
