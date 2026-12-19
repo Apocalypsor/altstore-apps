@@ -370,6 +370,16 @@
       "tintColor": "2F80ED",
       "versions": [
         {
+          "version": "0.9.12",
+          "buildVersion": "220",
+          "date": "2026-12-19T08:59:20Z",
+          "localizedDescription": "正式版 · GitHub v0.9.12\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.12\n\n# AirSIM 0.9.12\n\niPhone 与 Apple Watch 构建 220，Android Standalone 与 AVF Bridge 构建 160。建议同时升级两端。使用自建 Relay 的用户请同步更新 `push-relay-worker`。\n\n## iPhone 通话录音与最近通话\n\n- 在 AirSIM 接通双向语音后，点通话页右上角的录音按钮开始，再点一次或挂断即可保存。每通默认关闭，录音前请告知对方并确认已获得必要的同意。\n- 在「最近通话」点波形图标，可播放、拖动进度、导出到文件、分享或批量删除。录音以 WAV 格式保存在此 iPhone 上，不上传到 Relay。删除通话记录会保留录音。\n- 支持由 iPhone 处理音频的 VoWLAN、VoBLE 和云端通话。系统电话、接通前的回铃音、由 Watch 独立处理的通话不在录音范围内。\n- 最近通话列表默认隐藏未知 SIM 提示。需要查看时，可在「设置 → 来电与短信 → 最近通话」调整。详情保留卡槽与设备信息。\n- 灵动岛在多卡设备信息较多时会减少每页显示的设备数，避免实时活动更新过大。普通双卡布局保持不变。\n\n## 通话与连接\n\n- 改进云端回铃音切换到双向语音的流程。接通后检查麦克风采集和发送，持续缺少上行音频时尝试恢复，不自动重拨。\n- Android 优化 PCM 握手重试与发送节奏。在「状态 → Agent 自动检测」中，N7 指示是否收到了上行音频，N8 指示是否写入音频桥。Relay 新增分方向的收发、丢弃与归属统计。\n- 修复局域网多次断开后检测任务无法再次启动的问题，减少重新发现设备时的临时离线提示。改善蓝牙通话恢复时的静音状态保持。\n- Android 13 及以上虚拟免提新增「兼容上行（实验）」，默认关闭。本次正式 APK 仅向真我 GT5 Pro（RMX3888）开放该选项。其他机型继续使用原有音频路径。\n\n## 短信\n\n- 改进恢复联网、重启和重新配对后的收件箱补收与去重。对超过 15 分钟的积压短信尝试静默补收，保留原始时间，减少旧短信集中响铃。\n- 新装或从缺少扫描时间的版本升级时，首次扫描仅回看最近 15 分钟。请勿把补收功能当作历史短信迁移工具。\n\n## 下载与安装\n\n- **AirSIM-Android-Standalone-0.9.12.apk** 内置 Agent，适合大多数用户。\n- **AirSIM-Android-AVF-0.9.12.apk** 供已有 AVF Linux 部署使用，Linux Agent 保持 v0.4.7。本次不更新 MU300 固件。\n- **AirSIM-iOS-0.9.12-build220-unsigned.ipa** 包含 Watch，**AirSIM-iOS-0.9.12-build220-sideload-unsigned.ipa** 不含 Watch。两种 IPA 均须自行重签。TestFlight 由 Apple 单独分发。\n- Android 正式包沿用原发布证书。调试包签名不同，请先核对安装渠道，避免卸载导致配对数据丢失。\n- 附件包含 SHA256SUMS.txt、LICENSE、NOTICE 和 THIRD_PARTY_NOTICES.md。\n\n不同机型的实际双向声音仍需实测。反馈单向无声时，请同时提供两端版本、机型、通话时间、使用的连接方式和脱敏的流程诊断。请勿附上通话录音、完整号码或短信正文。纯本地跨端协商及零 Relay 流量尚未完成端到端验收。",
+          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.12/AirSIM-iOS-0.9.12-build220-sideload-unsigned.ipa",
+          "size": 9078036,
+          "sha256": "aed77bf989af9866f074e295e2813f1362b4338c26fbffdfd2090414072e03fc",
+          "minOSVersion": "16.3"
+        },
+        {
           "version": "0.9.11",
           "buildVersion": "218",
           "date": "2026-12-14T04:37:06Z",
@@ -458,16 +468,6 @@
           "size": 8416812,
           "sha256": "e32dc4786aec306b5f9f202a1c76685caad07926bfd6f17da992dad988578d35",
           "minOSVersion": "16.3"
-        },
-        {
-          "version": "0.9.8",
-          "buildVersion": "172",
-          "date": "2026-11-04T23:58:47Z",
-          "localizedDescription": "正式版 · GitHub v0.9.8.23\nhttps://github.com/kai-wu-cortex/AirSIM/releases/tag/v0.9.8.23\n\n# AirSIM Apps v0.9.8.23 — 运营商早期媒体与云端扬声器修复\n\n2026-11-05（Asia/Shanghai），基于 develop。Android Standalone／AVF Bridge **0.9.8.23（128）**；iPhone／Watch／Widget **0.9.8（172）**。\n\n## 更新内容\n\n- VoWLAN、VoBLE 与云端统一支持兼容设备提供的运营商早期媒体。接通前仅接收下行，不提前标记已接通、不提前计时，也不打开 iPhone 麦克风上行；真实接通后切换双向通话。\n- Android Standalone 按 Telephony Rx、音频格式与实际桥状态检测能力，移除早期媒体的 Redmi 9 专属准入限制，继续使用通用 APK；这不代表所有机型均能获取运营商下行。\n- 修复 U30Air 已发布设备端 `early_media` 与新 `early_media_ready_v1` 的兼容，保留当前通话身份、代次和连接阶段校验，防止迟到消息启动另一通电话的音频。\n- 修复云端扬声器切换后声音消失：协调 CallKit 音频会话所有权，在输出路由或引擎配置变化后恢复本机播放图，清理失效缓冲；不重新拨号、不重新接听、不重建云端信令。挂断或通话替换会取消待执行恢复。\n- 早期媒体播放时停止本机等待音；蓝牙收音密钥与媒体阶段绑定，旧阶段的帧与回调不会进入新通话。\n- 开屏版本说明同步新增能力及兼容性边界。\n\n## 升级与限制\n\n1. Android 推荐安装正式签名 Standalone 128；更新后检查 Root／Shizuku 及 PCM 桥状态。正式包沿用原发布证书；Debug／第三方签名包不能直接覆盖，不要求先卸载现有应用。\n2. iPhone 使用 TestFlight 172，或将 GitHub 的 unsigned IPA 用自己的 Apple 开发者身份重签。full 包含 Watch，sideload 不含 Watch；主 App 与 Widget 的 App Group 必须一致。上传、处理及外测可用状态分别确认。\n3. VoBLE／Android 云端早期媒体需要双方运行支持版本。更新 AVF Bridge APK 不等于更新 Linux Agent；本次不发布独立 AVF Agent 或 U30Air 固件，也不恢复暂停的 R18 发布。\n4. 运营商未提供下行、设备音频能力受限或旧 Agent 不支持时，保持原通话行为；不模拟运营商“暂时无法接通”，不保证每次拒接或挂断都有公告。真正进入终态后不延迟结束去伪造媒体。\n5. 本轮 Worker 只补充协议转发回归测试，生产代码未改，不需要新增 API 或重新部署。自托管 Relay 应保留媒体控制消息附加字段与二进制流。\n\n## 验证与发布状态\n\n- iOS 最终源码完整 502 项单元／集成测试通过。首轮三项 UI 用例因测试宿主缺少 UIWindowScene 失败，恢复前台窗口后全部通过；未跳过测试或放宽断言。\n- iPhone Air 已覆盖安装开发签名 172，用户确认 U30Air 云端运营商语音与扬声器切换实测通过。此反馈不代表所有厂商、运营商或传输组合已联合验收。\n- Android Standalone 全套回归、独立云端媒体回归和更新策略检查通过；Relay 79 项测试通过。两种正式 APK 包名、build 128、非 Debug 标志及原发布证书已核验。\n- iOS App Store 分发包已核验 production APNs、App Group、不可调试及深度签名；full／sideload unsigned IPA 的 build 172、无签名内容和 Watch 布局已核验，Date 运行时导入检查通过。\n- TestFlight 172 已于 2026-11-05 上传成功：Apple 返回 `Upload succeeded` 和 `Uploaded package is processing`。尚未确认处理完成、外测审核或测试者可更新。\n\n源码修复 `845d9fa`、发布提交 `b845254` 与标签 `v0.9.8.23` 已推送 develop。GitHub Release 已公开为最新版本；8 个附件重新下载成功，校验清单与本地一致，7 个有效载荷的 SHA-256 全部通过。App Store Connect 网页仍显示登录失败，不能据上传成功宣称外测已可用。\n\n实现与具体测试记录：[跨模式早期媒体交接](https://github.com/kai-wu-cortex/AirSIM/blob/v0.9.8.23/docs/handoff/2026-11-05-all-transport-early-media.md)。\n\n## SHA-256\n\n```text\n2c7b7dd86b2316159adbd099d8204f502b190b010255046a7e52fd57516f671a  AirSIM-Android-AVF-0.9.8.23-build128.apk\n597f45aa44e590750f5be6588dcfa0dc8045416a70e6e7f41015cae2fa91df2e  AirSIM-Android-Standalone-0.9.8.23-build128.apk\n010019b016a664ec94aca6ed52af7213035a1e63885f7762a1dca4bada35e7ba  AirSIM-iOS-0.9.8-build172-sideload-unsigned.ipa\n689f19b9876d4eb22abe482926814fe647b88db1cdca53ca77112b165237acd3  AirSIM-iOS-0.9.8-build172-unsigned.ipa\nc0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5  LICENSE\n82bb82e0816c778a09b7ddc8cea0f9126847d6e489bf0aeb7fb1dff2dfc54454  NOTICE\n98d05d78721e4e7c859b00c6e34611c4ee0524d6075e9dc641d9f35ecfa7b1dc  THIRD_PARTY_NOTICES.md\n```",
-          "downloadURL": "https://github.com/kai-wu-cortex/AirSIM/releases/download/v0.9.8.23/AirSIM-iOS-0.9.8-build172-sideload-unsigned.ipa",
-          "size": 7529203,
-          "sha256": "010019b016a664ec94aca6ed52af7213035a1e63885f7762a1dca4bada35e7ba",
-          "minOSVersion": "16.3"
         }
       ],
       "appPermissions": {
@@ -476,7 +476,7 @@
           "NSBluetoothAlwaysUsageDescription": "用于连接 Android AirSIM Agent，并通过蓝牙传输通话控制和加密语音。",
           "NSContactsUsageDescription": "用于在拨号、最近通话和短信中显示联系人姓名，并支持从通讯录直接拨号。",
           "NSLocalNetworkUsageDescription": "用于在三星热点内发现并安全配对 AirSIM 电话桥。",
-          "NSMicrophoneUsageDescription": "用于通过 AirSIM VoWLAN 或云端模式进行双向语音通话。"
+          "NSMicrophoneUsageDescription": "用于 AirSIM 的局域网、蓝牙和云端语音通话。手动开启录音后，双方的通话音频会保存在此 iPhone 上。"
         }
       }
     },
