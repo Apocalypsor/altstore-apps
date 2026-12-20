@@ -252,6 +252,16 @@
       "tintColor": "FB7299",
       "versions": [
         {
+          "version": "1.4.0",
+          "buildVersion": "27",
+          "date": "2026-12-20T11:31:20Z",
+          "localizedDescription": "正式版 · GitHub v1.4.0\nhttps://github.com/Fab1e2000/NeoBili/releases/tag/v1.4.0\n\n## 边看边逛\n\n- 播放视频或直播时退出详情页，画面会缩进悬浮小窗。轻点显示控件，双击切换大小，拖到屏幕两侧可自由调整高度。键盘弹出时，小窗会自动避让。\n- 把小窗拖到屏幕边缘后继续向外拉，稍作停留即可回到播放页。拖到底部关闭区松手即可停止播放。\n- 切换到其他应用时自动进入系统画中画。「应用内小窗」和「切出应用自动画中画」默认开启，可在设置中分别关闭。锁屏时仍可继续听音频。\n\n## 从评论、动态和简介直接跳转\n\n- 在应用内打开 B 站视频、短链、UP 主空间、直播间和动态。视频链接可直达指定分 P 和播放时间，点击标签或搜索链接可直接查看搜索结果。\n- 从视频页进入 UP 主空间再观看其他视频，返回时原视频会接着播放。\n\n## 播放与日常操作\n\n- 减少起播时重复的网络请求，修复部分视频意外暂停、起播失败后未切换备用线路，以及从后台返回后无法连接播放服务的问题。\n- 历史、收藏、稍后再看和离线缓存统一支持长按多选和全选。修复离线缓存投屏和切换播放内容时的部分异常。\n- 统一八种主题色在按钮、链接和播放器控件中的显示，调整卡片标题与评论文字的粗细。修复退出视频后卡片重叠、滚动后评论输入框点击位置偏移的问题。\n\n## 安装\n\n支持 iOS 26 及以上版本的 iPhone。下载 `NeoBili-v1.4.0-unsigned.ipa`，用同页的 `SHA256SUMS.txt` 校验后，通过 SideStore、AltStore 或 Sideloadly 重签安装。\n\nSideStore 用户可添加 [NeoBili 软件源](https://n015.top/neobili/apps.json)。\n\n\n**构建信息**：提交 `781025e53509c65b768b6c90ce69c311641998a6`，由 [Xcode Cloud](https://appstoreconnect.apple.com/teams/2d9bb309-ce66-4d6f-a5e9-1bea4f68843e/xcode-cloud/products/21ac4031-947e-4475-955a-f744f6408b32/builds/2218f8ff-300e-411a-a9a4-e57025445455) 构建。",
+          "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.4.0/NeoBili-v1.4.0-unsigned.ipa",
+          "size": 66657691,
+          "sha256": "da4c41f9873b668b755bec926cf4e360a1138e5e7ada3b3b10e64b7f2b0a357c",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.3.8",
           "buildVersion": "26",
           "date": "2026-12-12T12:45:07Z",
@@ -339,16 +349,6 @@
           "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.3.0/NeoBili-v1.3.0-unsigned.ipa",
           "size": 53625361,
           "sha256": "a6083f681739b706d6df9c571c2053ec567cdef71a7d7a402a91c6c45cc221d8",
-          "minOSVersion": "26.0"
-        },
-        {
-          "version": "1.2.3",
-          "buildVersion": "16",
-          "date": "2026-10-12T11:20:03Z",
-          "localizedDescription": "正式版 · GitHub v1.2.3\nhttps://github.com/Fab1e2000/NeoBili/releases/tag/v1.2.3\n\n## 播放手势\n\n- 轻点画面显示或隐藏控件，双击暂停或继续播放，改进点击响应与拖动、长按之间的手势协调。\n- 播放中按住画面 0.3 秒临时以 2× 播放，松手、取消手势或暂停后恢复原倍率。\n- 音量手势使用播放器内的玻璃百分比提示；手势结束后恢复系统音量提示，手机音量键继续使用系统提示。\n\n## 视频页交互\n\n- 竖屏播放器从展开尺寸缩至紧凑尺寸时保留正常控件操作，播放和暂停切换保留当前尺寸。\n- 仅在暂停后继续向控制栏收缩时，由展开按钮接管播放器区域的点击。\n- 修正暂停收缩后评论顶部的裁切，改进评论与播放器收缩状态的协作。\n\n本次构建号为 16。\n\n## 安装\n\n下载本页的 `NeoBili-v1.2.3-unsigned.ipa`，用自己的证书签名后安装。\n可使用同页 `SHA256SUMS.txt` 校验文件。最低系统要求 iOS 26。\n\n**构建信息**：提交 `1bfdb9a`，Xcode 26.6 Build version 17F113，由 [GitHub Actions](https://github.com/Fab1e2000/NeoBili/actions/runs/38241051573) 构建。",
-          "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.2.3/NeoBili-v1.2.3-unsigned.ipa",
-          "size": 59583317,
-          "sha256": "b1c5c2e45d744f5549e2274c59521dee2d134898c89804fca311aec7c2b7ec93",
           "minOSVersion": "26.0"
         }
       ],
