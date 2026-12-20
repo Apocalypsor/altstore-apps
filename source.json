@@ -252,13 +252,13 @@
       "tintColor": "FB7299",
       "versions": [
         {
-          "version": "1.4.0",
-          "buildVersion": "27",
-          "date": "2026-12-20T11:31:20Z",
-          "localizedDescription": "正式版 · GitHub v1.4.0\nhttps://github.com/Fab1e2000/NeoBili/releases/tag/v1.4.0\n\n## 边看边逛\n\n- 播放视频或直播时退出详情页，画面会缩进悬浮小窗。轻点显示控件，双击切换大小，拖到屏幕两侧可自由调整高度。键盘弹出时，小窗会自动避让。\n- 把小窗拖到屏幕边缘后继续向外拉，稍作停留即可回到播放页。拖到底部关闭区松手即可停止播放。\n- 切换到其他应用时自动进入系统画中画。「应用内小窗」和「切出应用自动画中画」默认开启，可在设置中分别关闭。锁屏时仍可继续听音频。\n\n## 从评论、动态和简介直接跳转\n\n- 在应用内打开 B 站视频、短链、UP 主空间、直播间和动态。视频链接可直达指定分 P 和播放时间，点击标签或搜索链接可直接查看搜索结果。\n- 从视频页进入 UP 主空间再观看其他视频，返回时原视频会接着播放。\n\n## 播放与日常操作\n\n- 减少起播时重复的网络请求，修复部分视频意外暂停、起播失败后未切换备用线路，以及从后台返回后无法连接播放服务的问题。\n- 历史、收藏、稍后再看和离线缓存统一支持长按多选和全选。修复离线缓存投屏和切换播放内容时的部分异常。\n- 统一八种主题色在按钮、链接和播放器控件中的显示，调整卡片标题与评论文字的粗细。修复退出视频后卡片重叠、滚动后评论输入框点击位置偏移的问题。\n\n## 安装\n\n支持 iOS 26 及以上版本的 iPhone。下载 `NeoBili-v1.4.0-unsigned.ipa`，用同页的 `SHA256SUMS.txt` 校验后，通过 SideStore、AltStore 或 Sideloadly 重签安装。\n\nSideStore 用户可添加 [NeoBili 软件源](https://n015.top/neobili/apps.json)。\n\n\n**构建信息**：提交 `781025e53509c65b768b6c90ce69c311641998a6`，由 [Xcode Cloud](https://appstoreconnect.apple.com/teams/2d9bb309-ce66-4d6f-a5e9-1bea4f68843e/xcode-cloud/products/21ac4031-947e-4475-955a-f744f6408b32/builds/2218f8ff-300e-411a-a9a4-e57025445455) 构建。",
-          "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.4.0/NeoBili-v1.4.0-unsigned.ipa",
-          "size": 66657691,
-          "sha256": "da4c41f9873b668b755bec926cf4e360a1138e5e7ada3b3b10e64b7f2b0a357c",
+          "version": "1.4.1",
+          "buildVersion": "29",
+          "date": "2026-12-20T18:32:25Z",
+          "localizedDescription": "正式版 · GitHub v1.4.1\nhttps://github.com/Fab1e2000/NeoBili/releases/tag/v1.4.1\n\n## 1.4.1 紧急修复\n\n- 观看视频、直播或预览弹幕时，设备温度状态变化或切换低电量模式可能导致应用闪退，现已修复。\n- 修复在播放页打开合集、点击另一集时应用可能卡死的问题。切集后可继续在同一面板中选集。\n\n## 1.4.0 新增功能与改进\n\n### 边看边逛\n\n- 播放视频或直播时退出详情页，画面会缩进悬浮小窗。轻点显示控件，双击切换大小，拖到屏幕两侧可自由调整高度。键盘弹出时，小窗会自动避让。\n- 把小窗拖到屏幕边缘后继续向外拉，稍作停留即可回到播放页。拖到底部关闭区松手即可停止播放。\n- 切换到其他应用时自动进入系统画中画。「应用内小窗」和「切出应用自动画中画」默认开启，可在设置中分别关闭。锁屏时仍可继续听音频。\n\n### 从评论、动态和简介直接跳转\n\n- 在应用内打开 B 站视频、短链、UP 主空间、直播间和动态。视频链接可直达指定分 P 和播放时间，点击标签或搜索链接可直接查看搜索结果。\n- 从视频页进入 UP 主空间再观看其他视频，返回时原视频会接着播放。\n\n### 播放与日常操作\n\n- 减少起播时重复的网络请求，修复部分视频意外暂停、起播失败后未切换备用线路，以及从后台返回后无法连接播放服务的问题。\n- 历史、收藏、稍后再看和离线缓存统一支持长按多选和全选。修复离线缓存投屏和切换播放内容时的部分异常。\n- 统一八种主题色在按钮、链接和播放器控件中的显示，调整卡片标题与评论文字的粗细。修复退出视频后卡片重叠、滚动后评论输入框点击位置偏移的问题。\n\n## 安装\n\n支持 iOS 26 及以上版本的 iPhone。下载 `NeoBili-v1.4.1-unsigned.ipa`，用同页的 `SHA256SUMS.txt` 校验后，通过 SideStore、AltStore 或 Sideloadly 重签安装。\n\nSideStore 用户可添加 [NeoBili 软件源](https://n015.top/neobili/apps.json)。\n\n**构建信息**：本页 IPA 为 1.4.1（构建 29），使用 [修复提交 43981db](https://github.com/Fab1e2000/NeoBili/commit/43981dbedc3f226e5f423b7a35f8f14f1b4d28a3) 在本地以 Release 配置构建。原始标签和下方自动生成的源码压缩包仍对应构建 28。",
+          "downloadURL": "https://github.com/Fab1e2000/NeoBili/releases/download/v1.4.1/NeoBili-v1.4.1-unsigned.ipa",
+          "size": 66648097,
+          "sha256": "2efaae337e0cd22269d9c6a64cddf3b84572dba673b4a5622539aba5507bfc02",
           "minOSVersion": "26.0"
         },
         {
