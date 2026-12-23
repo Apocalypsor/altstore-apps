@@ -490,6 +490,16 @@
       "tintColor": "FF9500",
       "versions": [
         {
+          "version": "3.9.3",
+          "buildVersion": "3.9.3",
+          "date": "2026-12-23T01:06:10Z",
+          "localizedDescription": "正式版 · GitHub v3.9.3\nhttps://github.com/zxsos/HGhubX/releases/tag/v3.9.3\n\n# HGhubX v3.9.3\n\n标准版可以在「选集」里直接换季，切集时也能看到当前分集的标题。\n\n## 新增与优化\n1. **在选集面板换季（#730）**：打开「选集」，横向滑动季列表即可切换。各季分别记录观看进度。末集播完后，如果能确定紧接着的下一季，会出现「播放下一季」按钮，由你决定是否继续。\n2. **手动关联续作（#730）**：优先按视频源提供的系列编号识别。同名剧或没有明确季号的作品，可点选集面板的链条图标，在「管理关联」里搜索同一来源的作品，确认或解除关联。关联只保存在本机。\n3. **分集标题（#728）**：切集时，播放页和系统媒体控件跟随当前分集更新标题。视频源没有提供有效集名时保留作品名。\n4. **专题筛选与作者排序（#725、#726）**：专题详情可按连载、完结筛选；视频源提供排序选项时，在列表上方切换。作者主页不再同时显示两套排序菜单。\n\n## 修复\n1. **iOS 深色模式（#729）**：修复切换视频源时当前源名称与选中背景混在一起，以及深色背景上状态栏时间和图标看不清的问题。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm，macOS 请按 Apple 芯片或 Intel 芯片选择 dmg。\n- Android 请按设备架构选择签名 APK（`versionCode=3009003`），同签名覆盖升级可保留本机数据。iOS 的 IPA、HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.3` 安装包。选季范围取决于当前视频源提供的系列信息及搜索结果。\n\n## 致谢\n- 感谢 @makisekurisu-jp 改进作者主页排序和专题详情筛选。",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.9.3/HGhubX_3.9.3_ios.ipa",
+          "size": 8208212,
+          "sha256": "7ff4a70b43f8b90ffc56e003df85fb4e215f7d66f3340facc240328a0a1021a8",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.9.2",
           "buildVersion": "3.9.2",
           "date": "2026-12-21T13:01:23Z",
@@ -577,16 +587,6 @@
           "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
           "size": 6956906,
           "sha256": "dff036e8c759609fdb57ea72bf249aae618cfd1220db5f8dafe3d6b2da1289b3",
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.6.5",
-          "buildVersion": "3.6.5",
-          "date": "2026-12-08T15:55:19Z",
-          "localizedDescription": "预发布 · GitHub test-pre\nhttps://github.com/zxsos/HGhubX/releases/tag/test-pre\n\n# HGhubX Test Preview\n\n基于 `main`（`fe759c4`）自动合成的全平台预览构建（更新时间：`2026-12-08T15:40:42Z`，测试提交：`fe759c4`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n\n## 自动跳过的 PR（1）\n- #609 fix(platform-shells): host HarmonyOS browser-fetch ArkWeb offscreen via BuilderNode（@zxsos）：与当前测试基线存在代码冲突（冲突文件：`scripts/patch-ohos-project.mjs`），已跳过",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.6.5_ios.ipa",
-          "size": 6985279,
-          "sha256": "57843829f5fff67399617cd183dd4dceeef894505ad0d3cc1b150483ae259ede",
           "minOSVersion": "15.0"
         }
       ],
