@@ -17,6 +17,16 @@
       "tintColor": "3478F6",
       "versions": [
         {
+          "version": "1.5.0",
+          "buildVersion": "60",
+          "date": "2026-12-28T22:01:14Z",
+          "localizedDescription": "正式版 · GitHub v1.5.0\nhttps://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.0\n\n## 这次更新\n\n- 修复去广告误删正常回复和楼中楼的问题。楼中楼缺少子楼号时仍可翻页，图片可以点开看大图。\n- 首页增加热点、分区和话题。左右滑动切换，点击工具栏或再点一次当前首页即可刷新。\n- 「登录百度账号」支持百度网页提供的多种方式。也可以用另一台设备上的百度 App 扫码确认。\n- 阅读设置可选「看图时自动加载原图」。修复横屏、单侧安全区、大字号下的错位，关图后保留首页阅读位置。\n- 视频使用系统全屏播放器，加载或失败时也能直接退出。下载期间切到后台，回来后不会自行播放。\n- 在帖子主楼或「更多」菜单可找到「开启回帖」。回帖仍默认关闭，发帖和点赞开关默认开启。修复部分吧页加载失败、草稿恢复、离线保存和账号切换问题。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.0-unsigned.ipa** 后需自行签名。构建号 60。\n\nSHA-256 为 `0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba`。\n\n[版本说明和测试边界](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.0/docs/release-1.5.0.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.4.15...v1.5.0)",
+          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.0/TiebaPure-v1.5.0-unsigned.ipa",
+          "size": 9640960,
+          "sha256": "0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba",
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "1.4.15",
           "buildVersion": "59",
           "date": "2026-10-10T06:07:37Z",
@@ -104,16 +114,6 @@
           "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.3.9/TiebaPure-v1.3.9-unsigned.ipa",
           "size": 2877256,
           "sha256": "d2b22d055e600070ab372e08192d1d45c404ef26ce2efda224781fe7b76b1d4d",
-          "minOSVersion": "18.0"
-        },
-        {
-          "version": "1.3.1",
-          "buildVersion": "19",
-          "date": "2026-07-31T11:56:49Z",
-          "localizedDescription": "正式版 · GitHub v1.3.1\nhttps://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.3.1\n\n## 主要更新\n\n- 将 Proto 输入收敛为 26 个 TiebaPure 自行维护的最小协议定义，并保留生成一致性与 wire fixture 验证。\n- 移除内置 WebP 表情资源，改为通过 HTTPS 百度 CDN 按需下载并使用有界缓存。\n- 更新开源许可、关于页、合成截图与 CI；应用包内包含 GPL 和 SwiftProtobuf Apache-2.0 许可证。\n- 更新为 Pure Page 自适应应用图标，并加入 iOS 深色外观图标。\n\n## 验证\n\n- PR #6 和 PR #7 的 GitHub Actions 均通过。\n- Proto/CDN 迁移完成 326 项单元测试连续两轮、90 项 UI 测试连续两轮、SE/iPad 视觉矩阵及匿名线上冒烟。\n- 图标变更完成 326 项单元测试、两轮 fixture UI 冒烟及 Release 构建。\n- 最终 IPA 从合并后的 `main` 提交 `9024bef` 构建，并核验 ZIP 结构、版本、最低系统、浅色/深色图标、隐私清单、许可证、ProMotion 配置和未签名状态。\n\n## 安装说明\n\n附件为 unsigned IPA，需要使用自己的 Apple 证书和描述文件签名后安装。\n\n- 版本：1.3.1 (19)\n- 最低系统版本：iOS 18.0\n- Bundle ID：dev.infinityf4p.tiebapure\n- SHA-256：`8ac65ea763d378a527a14e7ded78c002f3e7e3766ae40b2bd3627a6b10134e39`\n\n## 致谢与许可证\n\nTiebaPure-iOS 以 GPL-3.0-only 发布。感谢 TiebaLite 为早期开发提供参考，也感谢 aiotieba 对贴吧协议的整理与开源实现。SwiftProtobuf 采用 Apache-2.0 许可证及 Runtime Library Exception。",
-          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.3.1/TiebaPure-v1.3.1-unsigned.ipa",
-          "size": 2225487,
-          "sha256": "8ac65ea763d378a527a14e7ded78c002f3e7e3766ae40b2bd3627a6b10134e39",
           "minOSVersion": "18.0"
         }
       ],
